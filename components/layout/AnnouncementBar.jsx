@@ -41,16 +41,16 @@ export default function AnnouncementBar() {
       {/* Decorative background */}
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#57091D] via-[#80112F] to-[#57091D]" />
 
-      <div className="relative max-w-[1600px] mx-auto flex items-center min-h-[42px]">
+      <div className="relative max-w-[1600px] mx-auto flex items-center min-h-[34px]">
 
         {/* Fixed announcement label */}
-        <div className="relative z-20 shrink-0 flex items-center gap-2 px-3 sm:px-5 h-[42px] bg-gradient-to-r from-[#A30D2D] to-[#850D29] border-r border-[#C5A15B]/40 shadow-lg">
+        <div className="relative z-20 shrink-0 flex items-center gap-2 px-3 sm:px-5 h-[34px] bg-gradient-to-r from-[#A30D2D] to-[#850D29] border-r border-[#C5A15B]/40 shadow-lg">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E8C77D] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E8C77D]" />
           </span>
 
-          <Bell className="w-3.5 h-3.5 text-[#E8C77D]" />
+          <Bell className="w-3.5 h-3.5 text-[#E8C77D] animate-bounce" />
 
           <span className="text-[10px] sm:text-[11px] font-bold tracking-[1.2px] whitespace-nowrap">
             LATEST UPDATES
@@ -94,13 +94,13 @@ export default function AnnouncementBar() {
         </div>
 
         {/* Fixed contact section - desktop */}
-        <div className="hidden xl:flex relative z-20 shrink-0 items-center gap-4 px-5 h-[42px] bg-[#650C24] border-l border-[#C5A15B]/30 text-[11px]">
+        <div className="hidden xl:flex relative z-20 shrink-0 items-center gap-4 px-5 h-[34px] bg-[#650C24] border-l border-[#C5A15B]/30 text-[11px]">
 
           <a
             href={`tel:${collegeData.contact.phones[0]}`}
             className="flex items-center gap-1.5 text-white/85 hover:text-[#E8C77D] transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-[#E8C77D]" />
+            <Phone className="w-3.5 h-3.5 text-[#E8C77D] animate-bounce" />
             {collegeData.contact.phones[0]}
           </a>
 
@@ -110,7 +110,7 @@ export default function AnnouncementBar() {
             href={`mailto:${collegeData.contact.emails.admissions}`}
             className="flex items-center gap-1.5 text-white/85 hover:text-[#E8C77D] transition-colors"
           >
-            <Mail className="w-3.5 h-3.5 text-[#E8C77D]" />
+            <Mail className="w-3.5 h-3.5 text-[#E8C77D] animate-bounce" />
             Admissions
           </a>
         </div>

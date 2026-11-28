@@ -1,329 +1,644 @@
+
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  Phone, Mail, MapPin, ExternalLink, ArrowRight, 
-  Shield, Award, GraduationCap, CheckCircle2, Heart 
+import {
+  Phone,
+  Mail,
+  MapPin,
+  ExternalLink,
+  ArrowRight,
+  Award,
+  GraduationCap,
+  ShieldCheck,
+  Sparkles,
 } from "lucide-react";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
+} from "react-icons/fa";
+
+
 import { collegeData } from "@/lib/data/collegeData";
-import { navigationData } from "@/lib/data/navigationData";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  return (
-    <footer className="bg-[#242126] text-white border-t-4 border-[#A30D2D] relative overflow-hidden">
-      {/* Decorative subtle ambient lights */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#720D27]/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#C5A15B]/10 rounded-full blur-3xl pointer-events-none" />
+  const footerHeading =
+    "flex items-center gap-2 border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B]";
 
-      {/* Top Pre-Footer Bar: Accreditation & Affiliation Trust Badges */}
-      <div className="border-b border-white/10 bg-[#1D1A1E]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
-            <div className="pt-2 md:pt-0">
-              <span className="block text-[11px] font-bold text-[#C5A15B] uppercase tracking-wider">AICTE Approved</span>
-              <span className="text-xs text-white/80 font-medium">All India Council for Technical Education</span>
+  const linkStyle =
+    "group flex items-center gap-1.5 text-xs leading-relaxed text-white transition-all duration-300 hover:translate-x-1 hover:text-[#F0D69B]";
+
+  return (
+    <footer
+      className="relative isolate overflow-hidden border-t-[3px] border-[#C5A15B] bg-[#190A10] bg-cover bg-center bg-no-repeat text-white"
+      style={{
+        backgroundImage: `
+  linear-gradient(
+    110deg,
+    rgba(20, 5, 12, 0.68) 0%,
+    rgba(54, 7, 23, 0.58) 45%,
+    rgba(18, 5, 12, 0.70) 100%
+  ),
+  url('/images/bg-footer.png')
+`,
+      }}
+    >
+      {/* ==========================================
+          PREMIUM BACKGROUND EFFECTS
+      ========================================== */}
+
+      {/* Ambient Burgundy Glow */}
+      <div className="pointer-events-none absolute -left-32 top-20 -z-0 h-96 w-96 rounded-full bg-[#A30D2D]/20 blur-[110px]" />
+
+      {/* Ambient Gold Glow */}
+      <div className="pointer-events-none absolute -right-32 bottom-10 -z-0 h-96 w-96 rounded-full bg-[#C5A15B]/15 blur-[120px]" />
+
+      {/* Subtle Golden Light */}
+      <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-full w-px bg-gradient-to-b from-transparent via-[#C5A15B]/15 to-transparent" />
+
+      {/* ==========================================
+          ACCREDITATION & AFFILIATION BAR
+      ========================================== */}
+
+      <div className="relative z-10 border-b border-[#C5A15B]/25 bg-[#16080E]/85 shadow-[0_8px_25px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+
+          <div className="grid grid-cols-2 gap-4 divide-y divide-white text-center md:grid-cols-4 md:divide-x md:divide-y-0">
+
+            {/* AICTE */}
+            <div className="pt-2 md:pt-0 md:px-3">
+              <div className="mb-1 flex items-center justify-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#E6C984]" />
+
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#E6C984]">
+                  AICTE Approved
+                </span>
+              </div>
+
+              <span className="text-xs font-medium leading-relaxed text-white/80">
+                All India Council for Technical Education
+              </span>
             </div>
-            <div className="pt-2 md:pt-0 md:px-4">
-              <span className="block text-[11px] font-bold text-[#C5A15B] uppercase tracking-wider">RGPV Affiliated</span>
-              <span className="text-xs text-white/80 font-medium">Bhopal (State Technological University)</span>
+
+            {/* RGPV */}
+            <div className="pt-3 md:pt-0 md:px-3">
+              <div className="mb-1 flex items-center justify-center gap-1.5">
+                <GraduationCap className="h-3.5 w-3.5 text-[#E6C984]" />
+
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#E6C984]">
+                  RGPV Affiliated
+                </span>
+              </div>
+
+              <span className="text-xs font-medium leading-relaxed text-white/80">
+                Bhopal (State Technological University)
+              </span>
             </div>
-            <div className="pt-2 md:pt-0 md:px-4">
-              <span className="block text-[11px] font-bold text-[#C5A15B] uppercase tracking-wider">RDVV Affiliated</span>
-              <span className="text-xs text-white/80 font-medium">Rani Durgawati Vishwavidyalaya (MBA)</span>
+
+            {/* RDVV */}
+            <div className="pt-3 md:pt-0 md:px-3">
+              <div className="mb-1 flex items-center justify-center gap-1.5">
+                <Award className="h-3.5 w-3.5 text-[#E6C984]" />
+
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#E6C984]">
+                  RDVV Affiliated
+                </span>
+              </div>
+
+              <span className="text-xs font-medium leading-relaxed text-white/80">
+                Rani Durgawati Vishwavidyalaya (MBA)
+              </span>
             </div>
-            <div className="pt-2 md:pt-0 md:px-4">
-              <span className="block text-[11px] font-bold text-[#C5A15B] uppercase tracking-wider">DTE MP Code</span>
-              <span className="text-xs text-white/80 font-medium">Authorized Central Counseling Code: 0188</span>
+
+            {/* DTE */}
+            <div className="pt-3 md:pt-0 md:px-3">
+              <div className="mb-1 flex items-center justify-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#E6C984]" />
+
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#E6C984]">
+                  DTE MP Code
+                </span>
+              </div>
+
+              <span className="text-xs font-medium leading-relaxed text-white/80">
+                Authorized Central Counseling Code: 0188
+              </span>
             </div>
+
           </div>
+
         </div>
       </div>
 
-      {/* Main Footer Links Columns */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-          
-          {/* Column 1: Institutional Identity (Span 4) */}
-          <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center p-1.5 border-2 border-[#C5A15B] shadow-md shrink-0">
-                <Image 
-                  src="/logo/logo.svg" 
-                  alt="BGIEM Crest" 
-                  width={56} 
-                  height={56} 
-                  className="w-full h-auto object-contain" 
+      {/* ==========================================
+          MAIN FOOTER CONTENT
+      ========================================== */}
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+
+        <div className="grid grid-cols-1 gap-9 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+
+          {/* ======================================
+              COLUMN 1: INSTITUTIONAL IDENTITY
+          ====================================== */}
+
+          <div className="space-y-5 lg:col-span-4">
+
+            {/* College Branding */}
+            <div className="group flex items-center gap-3">
+
+              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#E6C984] bg-white p-1.5 shadow-[0_0_25px_rgba(197,161,91,0.3)] transition-all duration-500 group-hover:rotate-6 group-hover:shadow-[0_0_35px_rgba(197,161,91,0.5)]">
+
+                <Image
+                  src="/images/logo1.png"
+                  alt="BGIEM Crest"
+                  width={56}
+                  height={56}
+                  className="h-full w-full object-contain"
                 />
+
               </div>
-              <div>
-                <span className="text-[11px] font-bold tracking-widest text-[#C5A15B] uppercase block">
+
+              <div className="min-w-0">
+
+                <span className="mb-0.5 block text-[10px] font-black uppercase tracking-[0.22em] text-[#E6C984]">
                   BADERIA GROUP
                 </span>
-                <span className="text-lg font-black tracking-tight text-white block leading-tight font-serif">
+
+                <span className="block font-serif text-lg font-black leading-tight tracking-tight text-white">
                   GLOBAL ENGINEERING COLLEGE
                 </span>
-                <span className="text-[11px] text-gray-400 block">
+
+                <span className="mt-1 block text-[10px] leading-relaxed text-[#E6C984]">
                   Baderia Global Institute of Engineering &amp; Management
                 </span>
+
               </div>
+
             </div>
 
-            <p className="text-xs text-gray-300 leading-relaxed">
+            {/* College Description */}
+            <p className="text-xs leading-[1.9] text-white">
               Established in 2002 under the aegis of Global Nature Care Sangathan&apos;s Group of Institutions (GNCSGI), Baderia Global is a leading center of technical and managerial education in central India, committed to academic rigor, cutting-edge research, and premier corporate placements.
             </p>
 
-            {/* Quick badges */}
+            {/* Institutional Highlights */}
             <div className="flex flex-wrap gap-2 pt-1">
-              <span className="bg-[#A30D2D]/60 text-white border border-[#A30D2D] text-[10px] font-semibold px-2.5 py-1 rounded-full">
+
+              <span className="rounded-full border border-[#C5A15B]/35 bg-[#C5A15B]/10 px-3 py-1.5 text-[10px] font-bold text-[#F0D69B] shadow-sm">
                 22+ Years Legacy
               </span>
-              <span className="bg-[#720D27]/80 text-[#C5A15B] border border-[#C5A15B]/30 text-[10px] font-semibold px-2.5 py-1 rounded-full">
+
+              <span className="rounded-full border border-[#C5A15B]/35 bg-[#720D27]/50 px-3 py-1.5 text-[10px] font-bold text-[#F0D69B] shadow-sm">
                 ₹46.71 LPA Highest CTC
               </span>
-              <span className="bg-white/10 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">
+
+              <span className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[10px] font-bold text-white/90">
                 1 MP Armored NCC
               </span>
+
             </div>
 
-            {/* Social Links */}
+            {/* Social Media */}
             <div className="pt-2">
-              <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Connect With Us</span>
-              <div className="flex items-center gap-2.5">
-                {Object.entries(collegeData.contact.socialLinks).map(([network, url]) => (
-                  <a
-                    key={network}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#A30D2D] text-white flex items-center justify-center text-xs font-bold uppercase transition-all duration-200 hover:scale-105"
-                    aria-label={network}
-                  >
-                    {network.substring(0, 2)}
-                  </a>
-                ))}
+
+              <div className="mb-3 flex items-center gap-2">
+
+                <Sparkles className="h-3.5 w-3.5 text-[#C5A15B]" />
+
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#E6C984]">
+                  Connect With Us
+                </span>
+
               </div>
+
+              
+<div className="flex flex-wrap items-center gap-3">
+  {Object.entries(collegeData.contact.socialLinks).map(
+    ([network, url]) => {
+      const socialConfig = {
+        facebook: {
+          Icon: FaFacebookF,
+          bg: "bg-[#1877F2]",
+        },
+        twitter: {
+          Icon: FaTwitter,
+          bg: "bg-[#111820]",
+        },
+        instagram: {
+          Icon: FaInstagram,
+          bg: "bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FCAF45]",
+        },
+        linkedin: {
+          Icon: FaLinkedinIn,
+          bg: "bg-[#0A66C2]",
+        },
+        youtube: {
+          Icon: FaYoutube,
+          bg: "bg-[#FF0000]",
+        },
+      };
+
+      const config = socialConfig[network.toLowerCase()];
+      if (!config) return null;
+
+      const { Icon, bg } = config;
+
+      return (
+        <a
+          key={network}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={network}
+          className={`flex h-11 w-11 items-center justify-center rounded-full
+            ${bg}
+            border border-white/30
+            text-white
+            shadow-[0_3px_8px_rgba(0,0,0,0.25)]
+            transition-all duration-300
+            hover:-translate-y-1
+            hover:scale-110
+            hover:shadow-[0_6px_16px_rgba(0,0,0,0.35)]`}
+        >
+          <Icon size={19} />
+        </a>
+      );
+    }
+  )}
+</div>
+
+
             </div>
+
           </div>
 
-          {/* Column 2: Academic Departments (Span 3) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-bold tracking-wider text-white uppercase pb-2 border-b border-white/15 flex items-center gap-2">
-              <GraduationCap className="w-4 h-4 text-[#C5A15B]" />
+          {/* ======================================
+              COLUMN 2: ACADEMIC PROGRAMS
+          ====================================== */}
+
+          <div className="space-y-4 lg:col-span-3">
+
+            <h4 className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
+
+              <GraduationCap className="h-4 w-4 text-[#E6C984]" />
+
               Academic Programs
+
             </h4>
-            <ul className="space-y-2 text-xs text-gray-300">
+
+            <ul className="space-y-2.5 text-xs">
+
               <li>
-                <Link href="/departments/computer-science" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/computer-science" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   Computer Science &amp; Engineering
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/aiml" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/aiml" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   CSE (AI &amp; Machine Learning)
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/cyber-security" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/cyber-security" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   CSE (IoT, Cyber Security &amp; Blockchain)
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/data-science" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/data-science" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   CSE (Data Science)
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/civil-engineering" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/civil-engineering" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   Civil Engineering
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/mechanical-engineering" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/mechanical-engineering" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   Mechanical Engineering
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/electronics-communication" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/electronics-communication" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   Electronics &amp; Communication (ECE)
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/mba" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/mba" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   MBA (Dual Specialization)
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/mba-hospital-admin" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/mba-hospital-admin" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   MBA in Hospital Administration
                 </Link>
               </li>
+
               <li>
-                <Link href="/departments/polytechnic" className="hover:text-[#C5A15B] transition-colors flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3 text-[#A30D2D]" />
+                <Link href="/departments/polytechnic" className={linkStyle}>
+                  <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A15B] transition-transform group-hover:translate-x-1" />
                   Polytechnic Diploma Programs
                 </Link>
               </li>
+
             </ul>
+
           </div>
 
-          {/* Column 3: Quick Navigation & Admissions (Span 2) */}
-          <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-sm font-bold tracking-wider text-white uppercase pb-2 border-b border-white/15 flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#C5A15B]" />
+          {/* ======================================
+              COLUMN 3: QUICK LINKS
+          ====================================== */}
+
+          <div className="space-y-4 lg:col-span-2">
+
+            <h4 className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
+
+              <Award className="h-4 w-4 text-[#E6C984]" />
+
               Quick Links
+
             </h4>
-            <ul className="space-y-2 text-xs text-gray-300">
+
+            <ul className="space-y-2.5 text-xs">
+
               <li>
-                <Link href="/admissions" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/admissions" className={linkStyle}>
                   Admission Procedure
                 </Link>
               </li>
+
               <li>
-                <Link href="/admissions/fees" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/admissions/fees" className={linkStyle}>
                   Fee Structure &amp; Scholarship
                 </Link>
               </li>
+
               <li>
-                <Link href="/placements" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/placements" className={linkStyle}>
                   Placement Statistics
                 </Link>
               </li>
+
               <li>
-                <Link href="/campus" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/campus" className={linkStyle}>
                   Campus Facilities
                 </Link>
               </li>
+
               <li>
-                <Link href="/campus/ncc" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/campus/ncc" className={linkStyle}>
                   NCC Unit (1 MP Armored)
                 </Link>
               </li>
+
               <li>
-                <Link href="/events/global-garba" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/events/global-garba" className={linkStyle}>
                   Grand Global Garba
                 </Link>
               </li>
+
               <li>
-                <Link href="/gallery" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/gallery" className={linkStyle}>
                   Photo &amp; Video Gallery
                 </Link>
               </li>
+
               <li>
-                <Link href="/mandatory-disclosures" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/mandatory-disclosures" className={linkStyle}>
                   Mandatory Disclosures
                 </Link>
               </li>
+
               <li>
-                <Link href="/student-support/grievance" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/student-support/grievance" className={linkStyle}>
                   Student Grievance Cell
                 </Link>
               </li>
+
               <li>
-                <Link href="/downloads" className="hover:text-[#C5A15B] transition-colors">
+                <Link href="/downloads" className={linkStyle}>
                   Downloads &amp; Syllabi
                 </Link>
               </li>
+
             </ul>
+
           </div>
 
-          {/* Column 4: Contact & Campus Location (Span 3) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-bold tracking-wider text-white uppercase pb-2 border-b border-white/15 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#C5A15B]" />
+          {/* ======================================
+              COLUMN 4: CAMPUS LOCATION
+          ====================================== */}
+
+          <div className="space-y-4 lg:col-span-3">
+
+            <h4 className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
+
+              <MapPin className="h-4 w-4 text-[#E6C984]" />
+
               Campus Location
+
             </h4>
-            <div className="space-y-3 text-xs text-gray-300">
+
+            <div className="space-y-4 text-xs text-white/80">
+
+              {/* Address */}
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#A30D2D] shrink-0 mt-0.5" />
-                <span>
-                  <strong>Global Square, Patan Bypass</strong>, Raigwan, Jabalpur, Madhya Pradesh – 482002, India
+
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#C5A15B]/25 bg-[#C5A15B]/10">
+                  <MapPin className="h-3.5 w-3.5 text-[#E6C984]" />
                 </span>
+
+                <span className="leading-relaxed">
+                  <strong className="font-bold text-white">
+                    Global Square, Patan Bypass Road
+                  </strong>
+                  , Raigwan, Jabalpur, Madhya Pradesh – 482002, India
+                </span>
+
               </div>
 
+              {/* Phone Numbers */}
               <div className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#C5A15B] shrink-0 mt-0.5" />
-                <div>
-                  <a href={`tel:${collegeData.contact.phones[0]}`} className="block hover:text-white font-medium">
+
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#C5A15B]/25 bg-[#C5A15B]/10">
+                  <Phone className="h-3.5 w-3.5 text-[#E6C984]" />
+                </span>
+
+                <div className="space-y-1">
+
+                  <a
+                    href={`tel:${collegeData.contact.phones[0]}`}
+                    className="block font-semibold text-white/90 transition-colors hover:text-[#E6C984]"
+                  >
                     {collegeData.contact.phones[0]}
                   </a>
-                  <a href={`tel:${collegeData.contact.phones[1]}`} className="block hover:text-white font-medium">
+
+                  <a
+                    href={`tel:${collegeData.contact.phones[1]}`}
+                    className="block font-semibold text-white/90 transition-colors hover:text-[#E6C984]"
+                  >
                     {collegeData.contact.phones[1]}
                   </a>
-                  <span className="text-[11px] text-gray-400">Tel: 0761-4062300, 3077200</span>
+
+                  <span className="block text-[11px] text-white/60">
+                    Tel: 0761-4062300, 3077200
+                  </span>
+
                 </div>
+
               </div>
 
+              {/* Emails */}
               <div className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-[#C5A15B] shrink-0 mt-0.5" />
-                <div>
-                  <a href={`mailto:${collegeData.contact.emails.admissions}`} className="block hover:text-white">
+
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#C5A15B]/25 bg-[#C5A15B]/10">
+                  <Mail className="h-3.5 w-3.5 text-[#E6C984]" />
+                </span>
+
+                <div className="min-w-0 space-y-1">
+
+                  <a
+                    href={`mailto:${collegeData.contact.emails.admissions}`}
+                    className="block break-all font-medium text-white/90 transition-colors hover:text-[#E6C984]"
+                  >
                     {collegeData.contact.emails.admissions}
                   </a>
-                  <a href={`mailto:${collegeData.contact.emails.general}`} className="block hover:text-white text-gray-400">
+
+                  <a
+                    href={`mailto:${collegeData.contact.emails.general}`}
+                    className="block break-all text-white/60 transition-colors hover:text-[#E6C984]"
+                  >
                     {collegeData.contact.emails.general}
                   </a>
+
                 </div>
+
               </div>
 
-              {/* Working hours */}
-              <div className="p-3 rounded-lg bg-white/5 border border-white/10 text-[11px]">
-                <span className="text-[#C5A15B] font-bold block mb-0.5">Campus Working Hours</span>
-                <span className="text-gray-300">{collegeData.contact.workingHours}</span>
+              {/* Working Hours */}
+              <div className="rounded-xl border border-[#C5A15B]/25 bg-gradient-to-br from-white/[0.09] to-white/[0.025] p-3.5 shadow-[0_5px_20px_rgba(0,0,0,0.15)] backdrop-blur-md">
+
+                <span className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#E6C984]">
+                  Campus Working Hours
+                </span>
+
+                <span className="text-[11px] leading-relaxed text-white">
+                  {collegeData.contact.workingHours}
+                </span>
+
               </div>
 
-              {/* Direction button */}
+              {/* Direction Button */}
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C5A15B] hover:text-white transition-colors"
+                className="group inline-flex items-center gap-2 rounded-lg border border-[#C5A15B]/35 bg-[#C5A15B]/10 px-3.5 py-2.5 text-xs font-bold text-[#E6C984] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E6C984] hover:bg-[#C5A15B]/20 hover:shadow-[0_5px_18px_rgba(197,161,91,0.15)]"
               >
-                View Interactive Google Maps <ExternalLink className="w-3 h-3" />
+                View Interactive Google Maps
+
+                <ExternalLink className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
+
             </div>
+
           </div>
 
         </div>
+
       </div>
 
-      {/* Bottom Copyright & Legal Line */}
-      <div className="border-t border-white/10 bg-[#19171A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-400">
-            <div>
-              &copy; {currentYear} <strong className="text-white">Baderia Global Institute of Engineering &amp; Management (GEC)</strong>. All Rights Reserved.
+      {/* ==========================================
+          COPYRIGHT & LEGAL BAR
+      ========================================== */}
+
+      <div className="relative z-10 border-t border-[#C5A15B]/25 bg-[#12070C]/95 backdrop-blur-xl">
+
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+
+          <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
+
+            {/* Copyright */}
+            <div className="text-[11px] leading-relaxed text-white">
+
+              &copy; {2002}{" "}
+
+              <strong className="font-bold text-white">
+                Baderia Global Institute of Engineering &amp; Management (GEC)
+              </strong>
+
+              . All Rights Reserved.
+
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-[11px]">
-              <Link href="/mandatory-disclosures" className="hover:text-white transition-colors">
+            {/* Legal Links */}
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] font-medium text-white md:justify-end">
+
+              <Link
+                href="/mandatory-disclosures"
+                className="transition-colors hover:text-[#E6C984]"
+              >
                 AICTE Disclosures
               </Link>
-              <span>•</span>
-              <Link href="/student-support/grievance" className="hover:text-white transition-colors">
+
+              <span className="text-[#C5A15B]/50">•</span>
+
+              <Link
+                href="/student-support/grievance"
+                className="transition-colors hover:text-[#E6C984]"
+              >
                 Anti-Ragging Committee
               </Link>
-              <span>•</span>
-              <Link href="/admissions" className="hover:text-white transition-colors">
+
+              <span className="text-[#C5A15B]/50">•</span>
+
+              <Link
+                href="/admissions"
+                className="transition-colors hover:text-[#E6C984]"
+              >
                 DTE MP Counseling Info
               </Link>
-              <span>•</span>
-              <Link href="/contact" className="hover:text-white transition-colors">
+
+              <span className="text-[#C5A15B]/50">•</span>
+
+              <Link
+                href="/contact"
+                className="transition-colors hover:text-[#E6C984]"
+              >
                 Campus Directions
               </Link>
+
             </div>
+
           </div>
+
         </div>
+
       </div>
+
     </footer>
   );
 }

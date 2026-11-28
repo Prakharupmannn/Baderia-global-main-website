@@ -41,7 +41,7 @@ export default function HomePage() {
       <DepartmentsShowcase />
 
       {/* Section 9: Campus and infrastructure */}
-      <CampusInfrastructureSection />
+      {/* <CampusInfrastructureSection /> */}
 
       {/* Section 10: Placements and career opportunities */}
       <PlacementsSection />
@@ -53,10 +53,10 @@ export default function HomePage() {
       <EventsShowcaseSection />
 
       {/* Section 13: Student achievements */}
-      <StudentAchievementsSection />
+      {/* <StudentAchievementsSection /> */}
 
       {/* Section 14: Latest news and announcements */}
-      <NewsNoticesSection />
+      {/* <NewsNoticesSection /> */}
 
       {/* Section 15: Admission CTA */}
       <AdmissionCtaSection />
