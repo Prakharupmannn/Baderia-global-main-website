@@ -1368,8 +1368,8 @@ export default function Header() {
 
               <div className="bgi-actions">
                 <Link href="/admissions" className="bgi-admission-btn">
-                  <GraduationCap size={17} />
-                  Admissions 2026
+                  <GraduationCap size={17} className="animate-bounce"/>
+                  Admission Open 2026
                 </Link>
 
                 <Link href="/admissions/apply" className="bgi-apply-btn">

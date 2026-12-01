@@ -2,12 +2,19 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { 
-  UserCheck, Award, GraduationCap, Mail, 
-  ArrowRight, Sparkles, BookOpen, Quote 
+import {
+  UserCheck,
+  Award,
+  GraduationCap,
+  Mail,
+  ArrowRight,
+  Sparkles,
+  BookOpen,
+  Quote,
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
 import { departmentsData } from "@/lib/data/departmentsData";
+import Image from "next/image";
 
 /* Scroll-reveal wrapper (fade + slide up when entering viewport) */
 function Reveal({ children, delay = 0, className = "" }) {
@@ -24,7 +31,7 @@ function Reveal({ children, delay = 0, className = "" }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -89,10 +96,13 @@ export default function FacultyLeadershipSection() {
         <div
           className="absolute inset-0 opacity-[0.35]"
           style={{
-            backgroundImage: "radial-gradient(rgba(114,13,39,0.12) 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(rgba(114,13,39,0.12) 1px, transparent 1px)",
             backgroundSize: "26px 26px",
-            maskImage: "radial-gradient(ellipse at center, black 30%, transparent 80%)",
-            WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 80%)",
+            maskImage:
+              "radial-gradient(ellipse at center, black 30%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse at center, black 30%, transparent 80%)",
           }}
         />
       </div>
@@ -101,7 +111,6 @@ export default function FacultyLeadershipSection() {
       <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#C5A15B] to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
@@ -121,7 +130,8 @@ export default function FacultyLeadershipSection() {
                 <span className="h-1 w-6 rounded-full bg-[#C5A15B]/60" />
               </div>
               <p className="mt-4 text-sm sm:text-base text-[#77727A] leading-relaxed pl-4 border-l-2 border-[#C5A15B]/60">
-                Our academic faculties combine deep doctoral research with decades of teaching excellence and industrial consultancy.
+                Our academic faculties combine deep doctoral research with
+                decades of teaching excellence and industrial consultancy.
               </p>
             </div>
 
@@ -137,7 +147,6 @@ export default function FacultyLeadershipSection() {
 
         {/* Leadership Highlight Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-14">
-          
           {/* Chairman Card */}
           <Reveal delay={0} className="h-full">
             <div className="group h-full rounded-[26px] p-[1.5px] bg-gradient-to-br from-[#C5A15B]/60 via-[#EBDDDF] to-[#C5A15B]/40 shadow-[0_14px_35px_-16px_rgba(50,25,25,0.3)] transition-all duration-500 hover:-translate-y-3 hover:from-[#C5A15B] hover:via-[#A30D2D] hover:to-[#C5A15B] hover:shadow-[0_40px_80px_-22px_rgba(163,13,45,0.5)]">
@@ -151,12 +160,20 @@ export default function FacultyLeadershipSection() {
                     <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] bg-gradient-to-r from-[#F9EDEF] to-[#FBF3E3] text-[#A30D2D] px-3 py-1.5 rounded-full border border-[#C5A15B]/40 shadow-sm">
                       Institutional Leadership
                     </span>
-                    <span className="text-xs font-extrabold text-[#C5A15B]">Chairman</span>
+                    <span className="text-xs font-extrabold text-[#C5A15B]">
+                      Chairman
+                    </span>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="animate-pulse-ring flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#C5A15B]/60 bg-gradient-to-br from-[#A30D2D] to-[#65091D] shadow-[0_4px_0_#3a0610,0_12px_22px_rgba(163,13,45,0.35)] transition-all duration-500 group-hover:-rotate-6 group-hover:scale-105">
-                      <GraduationCap className="h-6 w-6 text-[#F8D990]" />
+                    <div className="animate-pulse-ring relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-2 border-[#C5A15B]/70 bg-white shadow-[0_4px_0_#3a0610,0_12px_22px_rgba(163,13,45,0.25)] transition-all duration-500 group-hover:-rotate-3 group-hover:scale-105">
+                      <Image
+                        src="/images/Sourabhsir.png"
+                        alt="Mr. Saurabh Baderia"
+                        width={112}
+                        height={112}
+                        className="h-full w-full object-cover object-top"
+                      />
                     </div>
                     <div>
                       <h3 className="font-serif text-lg font-black text-[#242126] transition-colors duration-300 group-hover:text-[#A30D2D]">
@@ -209,12 +226,20 @@ export default function FacultyLeadershipSection() {
                     <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] bg-gradient-to-r from-[#F9EDEF] to-[#FBF3E3] text-[#A30D2D] px-3 py-1.5 rounded-full border border-[#C5A15B]/40 shadow-sm">
                       Principal &amp; Director
                     </span>
-                    <span className="text-xs font-extrabold text-[#C5A15B]">Head of Institution</span>
+                    <span className="text-xs font-extrabold text-[#C5A15B]">
+                      Head of Institution
+                    </span>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="animate-pulse-ring flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#C5A15B]/60 bg-gradient-to-br from-[#A30D2D] to-[#65091D] shadow-[0_4px_0_#3a0610,0_12px_22px_rgba(163,13,45,0.35)] transition-all duration-500 group-hover:-rotate-6 group-hover:scale-105">
-                      <UserCheck className="h-6 w-6 text-[#F8D990]" />
+                    <div className="animate-pulse-ring relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-2 border-[#C5A15B]/70 bg-white shadow-[0_4px_0_#3a0610,0_12px_22px_rgba(163,13,45,0.25)] transition-all duration-500 group-hover:-rotate-3 group-hover:scale-105">
+                      <Image
+                        src="/images/director-sir.webp"
+                        alt="Director"
+                        width={112}
+                        height={112}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div>
                       <h3 className="font-serif text-lg font-black text-[#242126] transition-colors duration-300 group-hover:text-[#A30D2D]">
@@ -293,7 +318,8 @@ export default function FacultyLeadershipSection() {
                   </div>
 
                   <p className="text-xs sm:text-[13px] text-white/90 italic leading-relaxed font-serif first-letter:text-3xl first-letter:font-bold first-letter:text-[#E6C984] first-letter:mr-1 first-letter:float-left first-letter:leading-none">
-                    &ldquo;{collegeData.leadership.founderDirector.message}&rdquo;
+                    &ldquo;{collegeData.leadership.founderDirector.message}
+                    &rdquo;
                   </p>
                 </div>
 
@@ -311,7 +337,6 @@ export default function FacultyLeadershipSection() {
               </div>
             </div>
           </Reveal>
-
         </div>
 
         {/* Department Heads (HODs) Quick Bar */}
@@ -355,7 +380,6 @@ export default function FacultyLeadershipSection() {
             </div>
           </div>
         </Reveal>
-
       </div>
 
       {/* Bottom gold accent line */}
