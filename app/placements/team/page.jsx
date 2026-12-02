@@ -465,7 +465,7 @@ export default function PlacementTeamPage() {
               </div>
 
               <div
-                className="rise grid max-w-lg grid-cols-3 gap-3 pt-2"
+                className="rise grid max-w-lg grid-cols-1 min-[380px]:grid-cols-3 gap-3 pt-2"
                 style={{ animationDelay: "0.4s" }}
               >
                 {stats.map(({ value, label, Icon }) => (
@@ -561,7 +561,7 @@ export default function PlacementTeamPage() {
         <div className="pointer-events-none absolute bottom-0 right-[-8rem] h-[380px] w-[380px] rounded-full bg-[#A30D2D]/5 blur-3xl" />
         <div className="pointer-events-none absolute left-[-8rem] top-1/3 h-[360px] w-[360px] rounded-full bg-[#12395B]/5 blur-3xl" />
 
-        <div className="relative mx-auto w-full max-w-none space-y-14 px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="relative mx-auto w-full max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl space-y-4 text-center">
             <div className="flex items-center justify-center gap-3">
               <span className="h-px w-10 bg-[#C5A15B]" />

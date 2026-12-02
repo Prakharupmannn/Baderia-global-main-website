@@ -372,14 +372,14 @@ export default function AppliedScienceDeptPage() {
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 text-xs pt-1 bg-[#F9EDEF]/60 border border-[#A30D2D]/10 rounded-xl px-4 py-3">
-                    <span className="flex items-center gap-1.5 text-gray-500">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-1 bg-[#F9EDEF]/60 border border-[#A30D2D]/10 rounded-xl px-4 py-3">
+                    <span className="flex shrink-0 items-center gap-1.5 text-gray-500">
                       <Mail className="w-3.5 h-3.5 text-[#C5A15B]" />
                       Official Desk:
                     </span>
                     <a
                       href={`mailto:${dept.hod.email}`}
-                      className="font-bold text-[#A30D2D] hover:underline underline-offset-4"
+                      className="break-all font-bold text-[#A30D2D] hover:underline underline-offset-4"
                     >
                       {dept.hod.email}
                     </a>

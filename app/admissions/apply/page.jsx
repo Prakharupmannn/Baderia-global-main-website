@@ -91,7 +91,7 @@ export default function ApplyPage() {
       `}</style>
 
       {/* ================= COMPACT & FIXED-HEIGHT PREMIUM HERO ================= */}
-      <header className="relative isolate overflow-hidden bg-[#1B0A10] text-white h-[350px] sm:h-[380px] flex items-center">
+      <header className="relative isolate overflow-hidden bg-[#1B0A10] text-white min-h-[350px] sm:min-h-[380px] lg:h-[380px] flex items-center py-8 lg:py-0">
         {/* Layered background */}
         <div className="absolute inset-0 -z-10" aria-hidden="true">
           <div className="absolute inset-0 bg-gradient-to-br from-[#2A0610] via-[#8C0B26] to-[#2A0610]" />

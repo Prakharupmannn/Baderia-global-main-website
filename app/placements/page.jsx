@@ -196,7 +196,7 @@ export default function PlacementsPage() {
 
               {/* Stats */}
               <div
-                className="rise grid max-w-xl grid-cols-3 gap-3 pt-4"
+                className="rise grid max-w-xl grid-cols-1 min-[380px]:grid-cols-3 gap-3 pt-4"
                 style={{ animationDelay: "0.4s" }}
               >
                 {heroStats.map(({ value, label, Icon }) => (

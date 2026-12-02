@@ -169,7 +169,7 @@ export default function ContactPage() {
 
               {/* Stats */}
               <div
-                className="rise grid max-w-lg grid-cols-3 gap-3 pt-2"
+                className="rise grid max-w-lg grid-cols-1 min-[380px]:grid-cols-3 gap-3 pt-2"
                 style={{ animationDelay: "0.4s" }}
               >
                 {stats.map(({ value, label, Icon }) => (

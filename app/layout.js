@@ -2,6 +2,7 @@ import "./globals.css";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import RouteLoader from "@/components/common/RouteLoader"; // NEW
 
 export const metadata = {
   title: {
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth">
       <body className="min-h-screen flex flex-col bg-[#FAF8F8] text-[#242126] antialiased">
+        <RouteLoader /> {/* NEW */}
         <AnnouncementBar />
         <Header />
         <main className="flex-1">

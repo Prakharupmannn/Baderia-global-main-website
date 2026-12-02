@@ -66,9 +66,9 @@ export default function Footer() {
 
       <div className="relative z-10 border-b border-[#C5A15B]/25 bg-[#16080E]/85 shadow-[0_8px_25px_rgba(0,0,0,0.2)] backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-4 divide-y divide-white text-center md:grid-cols-4 md:divide-x md:divide-y-0">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-4 text-center md:grid-cols-4 md:divide-x md:divide-white md:divide-y-0">
             {/* AICTE */}
-            <div className="pt-2 md:pt-0 md:px-3">
+            <div className="pt-1 md:pt-0 md:px-3">
               <div className="mb-1 flex items-center justify-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#E6C984]" />
 
@@ -83,7 +83,7 @@ export default function Footer() {
             </div>
 
             {/* RGPV */}
-            <div className="pt-3 md:pt-0 md:px-3">
+            <div className="border-t border-white/20 pt-3 min-[420px]:border-t-0 min-[420px]:pt-1 md:pt-0 md:px-3">
               <div className="mb-1 flex items-center justify-center gap-1.5">
                 <GraduationCap className="h-3.5 w-3.5 text-[#E6C984]" />
 
@@ -98,7 +98,7 @@ export default function Footer() {
             </div>
 
             {/* RDVV */}
-            <div className="pt-3 md:pt-0 md:px-3">
+            <div className="border-t border-white/20 pt-3 md:border-t-0 md:pt-0 md:px-3">
               <div className="mb-1 flex items-center justify-center gap-1.5">
                 <Award className="h-3.5 w-3.5 text-[#E6C984]" />
 
@@ -113,7 +113,7 @@ export default function Footer() {
             </div>
 
             {/* DTE */}
-            <div className="pt-3 md:pt-0 md:px-3">
+            <div className="border-t border-white/20 pt-3 md:border-t-0 md:pt-0 md:px-3">
               <div className="mb-1 flex items-center justify-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#E6C984]" />
 

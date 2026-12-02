@@ -101,7 +101,7 @@ export default function PolytechnicDeptPage() {
       `}</style>
 
       {/* ================= ULTRA-PREMIUM FIXED-HEIGHT POLYTECHNIC ROYAL HERO ================= */}
-      <header className="relative isolate overflow-hidden bg-[#150610] text-white border-b-2 border-[#C5A15B]/80 min-h-[470px] lg:h-[520px] flex items-center">
+      <header className="relative isolate overflow-hidden bg-[#150610] text-white border-b-2 border-[#C5A15B]/80 min-h-[470px] lg:min-h-[520px] flex items-center">
         {/* Multi-layered Imperial Burgundy, Plum-Crimson & Champagne Gold Backdrop */}
         <div className="absolute inset-0 -z-10" aria-hidden="true">
           <div className="absolute inset-0 bg-gradient-to-br from-[#2B081B] via-[#8A0B2B] to-[#1D0512]" />

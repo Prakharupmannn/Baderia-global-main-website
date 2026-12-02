@@ -29,9 +29,9 @@ export default function MobileDrawer({ isOpen, onClose }) {
       <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-[#FAF8F8] shadow-2xl flex flex-col z-10 overflow-hidden transform transition-transform">
         
         {/* Top Header */}
-        <div className="p-4 bg-[#720D27] text-white flex items-center justify-between border-b border-[#A30D2D]/60">
-          <Link href="/" onClick={onClose} className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center p-1 border-2 border-[#C5A15B]">
+        <div className="p-3.5 sm:p-4 bg-[#720D27] text-white flex items-center justify-between gap-2 border-b border-[#A30D2D]/60 shrink-0">
+          <Link href="/" onClick={onClose} className="flex items-center gap-2 min-w-0">
+            <div className="w-10 h-10 shrink-0 rounded-full bg-white flex items-center justify-center p-1 border-2 border-[#C5A15B]">
               <Image 
                 src="/logo/logo.svg" 
                 alt="BGIEM Logo" 
@@ -40,11 +40,11 @@ export default function MobileDrawer({ isOpen, onClose }) {
                 className="w-full h-auto object-contain" 
               />
             </div>
-            <div>
-              <span className="font-extrabold text-sm tracking-wide block text-white leading-tight">
+            <div className="min-w-0">
+              <span className="font-extrabold text-sm tracking-wide block text-white leading-tight truncate">
                 BADERIA GLOBAL
               </span>
-              <span className="text-[10px] text-[#C5A15B] tracking-wider uppercase block font-semibold">
+              <span className="text-[10px] text-[#C5A15B] tracking-wider uppercase block font-semibold truncate">
                 Engineering College Jabalpur
               </span>
             </div>
@@ -52,7 +52,7 @@ export default function MobileDrawer({ isOpen, onClose }) {
 
           <button 
             onClick={onClose}
-            className="p-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors"
+            className="shrink-0 p-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors"
             aria-label="Close menu"
           >
             <X className="w-5 h-5" />
@@ -60,7 +60,7 @@ export default function MobileDrawer({ isOpen, onClose }) {
         </div>
 
         {/* Quick CTA row */}
-        <div className="p-3 bg-[#A30D2D] text-white flex gap-2">
+        <div className="p-3 bg-[#A30D2D] text-white flex gap-2 shrink-0">
           <Link
             href="/admissions/apply"
             onClick={onClose}

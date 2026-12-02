@@ -273,7 +273,7 @@ function CertificateCard({ a, idx }) {
           </div>
 
           {/* Serial plate + stamp */}
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="min-w-0 flex-1 rounded-2xl border border-[#C5A15B]/40 bg-gradient-to-r from-[#2A050F] via-[#5E0A1F] to-[#2A050F] p-4 shadow-[0_14px_30px_-12px_rgba(94,10,31,0.6)]">
               <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#E6C677]">
                 <Fingerprint className="h-3.5 w-3.5" />
@@ -400,7 +400,7 @@ export default function AffiliationsPage() {
                 </Link>
               </div>
 
-              <div className="rise grid max-w-xl grid-cols-3 gap-3 pt-3" style={{ animationDelay: "0.4s" }}>
+              <div className="rise grid max-w-xl grid-cols-1 min-[380px]:grid-cols-3 gap-3 pt-3" style={{ animationDelay: "0.4s" }}>
                 {stats.map(({ value, label, Icon }) => (
                   <div key={label} className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
                     <Icon className="mb-2 h-4 w-4 text-[#E6C677]" />

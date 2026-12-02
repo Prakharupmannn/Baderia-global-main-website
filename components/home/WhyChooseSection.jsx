@@ -215,7 +215,7 @@ export default function WhyChooseSection() {
             onTouchEnd={onTouchEnd}
           >
             <div
-              className="relative h-[500px] sm:h-[520px] overflow-hidden py-4"
+              className="relative h-[460px] min-[380px]:h-[490px] sm:h-[520px] overflow-hidden py-4"
               style={{ perspective: "1600px" }}
             >
               {reasons.map((item, idx) => {
@@ -231,7 +231,7 @@ export default function WhyChooseSection() {
                   <div
                     key={idx}
                     onClick={() => !isActive && setActive(idx)}
-                    className={`absolute top-4 bottom-4 left-1/2 w-[290px] sm:w-[350px] lg:w-[390px] ${
+                    className={`absolute top-4 bottom-4 left-1/2 w-[calc(100%-3.5rem)] max-w-[310px] min-[420px]:w-[310px] sm:w-[350px] sm:max-w-none lg:w-[390px] ${
                       isActive ? "cursor-default" : "cursor-pointer"
                     }`}
                     style={{
@@ -253,7 +253,7 @@ export default function WhyChooseSection() {
                       }`}
                     >
                       <div
-                        className={`card-shine relative h-full overflow-hidden rounded-[28px] p-6 sm:p-7 flex flex-col justify-between ${
+                        className={`card-shine relative h-full overflow-hidden rounded-[28px] p-4 min-[380px]:p-6 sm:p-7 flex flex-col justify-between ${
                           isActive
                             ? "bg-gradient-to-br from-white via-[#FFFDF9] to-[#FBF2E4]"
                             : "bg-gradient-to-br from-white/90 to-[#FAF8F8]/90"
@@ -316,7 +316,7 @@ export default function WhyChooseSection() {
 
                           {/* Title */}
                           <h3
-                            className={`mt-6 font-serif text-[22px] sm:text-[25px] font-black leading-[1.2] tracking-tight transition-colors duration-500 ${
+                            className={`mt-5 sm:mt-6 font-serif text-lg min-[380px]:text-[22px] sm:text-[25px] font-black leading-[1.2] tracking-tight transition-colors duration-500 ${
                               isActive ? "text-[#242126]" : "text-[#4a4350]"
                             }`}
                           >
@@ -371,17 +371,17 @@ export default function WhyChooseSection() {
               type="button"
               onClick={prev}
               aria-label="Previous"
-              className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/90 backdrop-blur border border-[#C5A15B]/50 text-[#A30D2D] shadow-lg transition-all duration-300 hover:bg-gradient-to-br hover:from-[#A30D2D] hover:to-[#720D27] hover:text-[#F8D990] hover:scale-110 hover:shadow-[#A30D2D]/30"
+              className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/90 backdrop-blur border border-[#C5A15B]/50 text-[#A30D2D] shadow-lg transition-all duration-300 hover:bg-gradient-to-br hover:from-[#A30D2D] hover:to-[#720D27] hover:text-[#F8D990] hover:scale-110 hover:shadow-[#A30D2D]/30"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             <button
               type="button"
               onClick={next}
               aria-label="Next"
-              className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/90 backdrop-blur border border-[#C5A15B]/50 text-[#A30D2D] shadow-lg transition-all duration-300 hover:bg-gradient-to-br hover:from-[#A30D2D] hover:to-[#720D27] hover:text-[#F8D990] hover:scale-110 hover:shadow-[#A30D2D]/30"
+              className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/90 backdrop-blur border border-[#C5A15B]/50 text-[#A30D2D] shadow-lg transition-all duration-300 hover:bg-gradient-to-br hover:from-[#A30D2D] hover:to-[#720D27] hover:text-[#F8D990] hover:scale-110 hover:shadow-[#A30D2D]/30"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </Reveal>

@@ -179,7 +179,7 @@ export default function StatsSection() {
                 {/* Gradient border wrapper */}
                 <div className="group h-full rounded-[22px] bg-gradient-to-br from-[#E9E0D5] via-[#EFE6D8] to-[#E9E0D5] p-[1.5px] shadow-[0_10px_30px_-14px_rgba(50,25,25,0.25)] transition-all duration-500 hover:-translate-y-3 hover:from-[#C5A15B] hover:via-[#A30D2D] hover:to-[#C5A15B] hover:shadow-[0_35px_70px_-20px_rgba(163,13,45,0.5)] sm:rounded-[26px]">
 
-                  <article className="stat-card relative isolate flex h-full min-h-[175px] flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-br from-white via-[#FFFEFC] to-[#FBF4E8] p-4 sm:min-h-[210px] sm:rounded-[24px] sm:p-5">
+                  <article className="stat-card relative isolate flex h-full min-h-[165px] flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-br from-white via-[#FFFEFC] to-[#FBF4E8] p-3 min-[380px]:p-4 sm:min-h-[210px] sm:rounded-[24px] sm:p-5">
 
                     {/* Top Gold Accent */}
                     <div className="absolute left-0 top-0 h-[3px] w-0 bg-gradient-to-r from-[#8A0A22] via-[#C5A15B] to-[#F1D79A] transition-all duration-700 group-hover:w-full" />
@@ -192,19 +192,19 @@ export default function StatsSection() {
                     <Icon className="pointer-events-none absolute -bottom-4 -right-4 -z-10 h-28 w-28 text-[#A30D2D]/[0.04] transition-all duration-700 group-hover:rotate-12 group-hover:scale-125 group-hover:text-[#C5A15B]/[0.12] sm:h-32 sm:w-32" />
 
                     {/* Top Row */}
-                    <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-start justify-between gap-1.5 min-[380px]:gap-2">
 
                       {/* 3D Icon Container */}
-                      <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9D6AD]/70 bg-gradient-to-br from-[#FFF9EC] to-[#F0E2C7] shadow-[0_4px_0_#DDC89F,0_7px_14px_rgba(70,35,20,0.08)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:rotate-[-6deg] group-hover:scale-105 group-hover:border-[#C5A15B] group-hover:bg-gradient-to-br group-hover:from-[#A30D2D] group-hover:to-[#65091D] group-hover:shadow-[0_5px_0_#4a0615,0_14px_26px_rgba(163,13,45,0.35)] sm:h-14 sm:w-14 sm:rounded-2xl">
+                      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E9D6AD]/70 bg-gradient-to-br from-[#FFF9EC] to-[#F0E2C7] shadow-[0_4px_0_#DDC89F,0_7px_14px_rgba(70,35,20,0.08)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:rotate-[-6deg] group-hover:scale-105 group-hover:border-[#C5A15B] group-hover:bg-gradient-to-br group-hover:from-[#A30D2D] group-hover:to-[#65091D] group-hover:shadow-[0_5px_0_#4a0615,0_14px_26px_rgba(163,13,45,0.35)] min-[380px]:h-11 min-[380px]:w-11 sm:h-14 sm:w-14 sm:rounded-2xl">
 
-                        <Icon className="animate-icon-float h-5 w-5 text-[#94102C] transition-all duration-300 group-hover:text-[#F8D990] sm:h-6 sm:w-6" />
+                        <Icon className="animate-icon-float h-4 w-4 text-[#94102C] transition-all duration-300 group-hover:text-[#F8D990] min-[380px]:h-5 min-[380px]:w-5 sm:h-6 sm:w-6" />
 
                       </div>
 
                       {/* Verified Label */}
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#E7DFC9] bg-gradient-to-r from-[#FCFAF4] to-[#F8EFD9] px-2 py-1 text-[8px] font-extrabold uppercase tracking-wider text-[#997538] shadow-sm transition-all duration-500 group-hover:border-[#C5A15B]/60 group-hover:shadow-md sm:px-2.5 sm:text-[9px]">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E7DFC9] bg-gradient-to-r from-[#FCFAF4] to-[#F8EFD9] px-1.5 py-0.5 text-[7.5px] font-extrabold uppercase tracking-wider text-[#997538] shadow-sm transition-all duration-500 group-hover:border-[#C5A15B]/60 group-hover:shadow-md min-[380px]:px-2 min-[380px]:py-1 min-[380px]:text-[8px] sm:px-2.5 sm:text-[9px]">
 
-                        <ShieldCheck className="h-3 w-3" />
+                        <ShieldCheck className="h-2.5 w-2.5 min-[380px]:h-3 min-[380px]:w-3" />
                         Verified
 
                       </span>
@@ -212,10 +212,10 @@ export default function StatsSection() {
                     </div>
 
                     {/* Statistic Content */}
-                    <div className="relative mt-4">
+                    <div className="relative mt-3 min-[380px]:mt-4">
 
                       {/* Main Number */}
-                      <div className="font-serif text-[27px] font-black leading-tight tracking-tight text-[#92102B] transition-all duration-500 group-hover:translate-x-1 group-hover:text-[#B17A32] sm:text-[34px] lg:text-[38px]">
+                      <div className="font-serif text-[22px] min-[380px]:text-[27px] font-black leading-tight tracking-tight text-[#92102B] transition-all duration-500 group-hover:translate-x-1 group-hover:text-[#B17A32] sm:text-[34px] lg:text-[38px]">
 
                         {stat.value}
 

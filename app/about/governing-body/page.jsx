@@ -394,7 +394,7 @@ export default function GoverningBodyPage() {
                 </a>
               </div>
 
-              <div className="rise grid max-w-xl grid-cols-3 gap-3 pt-3" style={{ animationDelay: "0.4s" }}>
+              <div className="rise grid max-w-xl grid-cols-1 min-[380px]:grid-cols-3 gap-3 pt-3" style={{ animationDelay: "0.4s" }}>
                 {stats.map(({ value, label, Icon }) => (
                   <div key={label} className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
                     <Icon className="mb-2 h-4 w-4 text-[#E6C677]" />

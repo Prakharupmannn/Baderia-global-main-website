@@ -251,7 +251,7 @@ export default function CafeteriaPage() {
           <div className="overflow-hidden rounded-3xl border border-[#C5A15B]/40 shadow-[0_20px_50px_-20px_rgba(18,57,91,0.25)] lg:hidden">
             <div className="relative aspect-[16/9] w-full">
               <img
-                src="/cafe.avif"
+                src="/images/cafe.avif"
                 alt="Baderia Global Campus Cafeteria & Food Court"
                 className="h-full w-full object-cover"
               />

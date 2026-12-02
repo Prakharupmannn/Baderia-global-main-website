@@ -112,7 +112,7 @@ export default function AdmissionFaqsPage() {
       `}</style>
 
       {/* ================= SHOWSTOPPER COMPACT HERO ================= */}
-      <header className="relative isolate overflow-hidden bg-[#1B0A10] text-white h-[355px] sm:h-[385px] flex items-center">
+      <header className="relative isolate overflow-hidden bg-[#1B0A10] text-white min-h-[355px] sm:min-h-[385px] lg:h-[385px] flex items-center py-8 lg:py-0">
         {/* Multi-layered luxury background */}
         <div className="absolute inset-0 -z-10" aria-hidden="true">
           <div className="absolute inset-0 bg-gradient-to-br from-[#2A0610] via-[#8C0B26] to-[#1B0A10]" />

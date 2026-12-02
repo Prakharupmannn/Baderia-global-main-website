@@ -176,7 +176,7 @@ export default function EventsShowcaseSection() {
                   <Sparkles className="absolute right-8 top-10 z-10 h-3 w-3 text-[#E6C984] animate-twinkle pointer-events-none" style={{ animationDelay: "2.1s" }} />
 
                   {/* Badges floating on the photo */}
-                  <div className="absolute bottom-5 left-5 sm:bottom-7 sm:left-8 z-10 flex flex-wrap items-center gap-2.5">
+                  <div className="absolute bottom-4 left-4 right-4 sm:bottom-7 sm:left-8 sm:right-8 z-10 flex flex-wrap items-center gap-2 sm:gap-2.5">
                     <span className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#C5A15B] via-[#E6C984] to-[#C5A15B] text-[#242126] text-xs font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg ring-1 ring-white/30">
                       <Flame className="w-3.5 h-3.5 text-[#720D27] animate-flicker" />
                       FLAGSHIP CULTURAL FESTIVAL

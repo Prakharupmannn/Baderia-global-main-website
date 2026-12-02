@@ -68,18 +68,14 @@ export default function NccPage() {
       {/* ═════════════ CHAMFERED RADAR HERO (COMPACT) ═════════════ */}
       <div className="bg-[#FFFCF7] px-3 pt-4 sm:px-6 lg:px-8">
         <section
-          className="relative mx-auto max-w-7xl overflow-hidden bg-gradient-to-br from-[#3D0411] via-[#680A21] to-[#1A0812] text-white shadow-[0_25px_60px_-20px_rgba(77,7,25,0.55)]"
-          style={{
-            clipPath:
-              "polygon(28px 0%, calc(100% - 28px) 0%, 100% 28px, 100% calc(100% - 26px), 62% calc(100% - 26px), 56% 100%, 0% 100%, 0% 28px)",
-          }}
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-[#C5A15B]/50 md:rounded-none md:border-0 md:[clip-path:polygon(28px_0%,calc(100%-28px)_0%,100%_28px,100%_calc(100%-26px),62%_calc(100%-26px),56%_100%,0%_100%,0%_28px)] bg-gradient-to-br from-[#3D0411] via-[#680A21] to-[#1A0812] text-white shadow-[0_25px_60px_-20px_rgba(77,7,25,0.55)]"
         >
           {/* Gold chamfered border overlay */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1200 420"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+            className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full md:block"
           >
             <polygon
               points="28,1 1172,1 1199,28 1199,393 744,393 672,419 1,419 1,28"

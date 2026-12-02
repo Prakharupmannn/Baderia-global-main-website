@@ -32,8 +32,7 @@ export const metadata = {
 /* Download them into /public/media/ and change the paths below        */
 /* before launch, so the new site doesn't depend on the old one.       */
 /* ------------------------------------------------------------------ */
-const OLD = "https://www.globalengineeringcollege.com/uploads/images";
-const VIDEO = `${OLD}/video.mp4`;
+const VIDEO = "/videos/global-video.mp4";
 const IMG = {
   hero: "/images/about/banner-3.webp",
   campus: "images/about/building(1).webp",
@@ -294,18 +293,18 @@ export default function AboutPage() {
               v: (
                 <>
                   <CountUp end={46.71} decimals={2} prefix="₹" />
-                  <span className="ml-1 text-2xl">LPA</span>
+                  <span className="ml-1 text-base sm:text-2xl">LPA</span>
                 </>
               ),
             },
           ].map((s, idx) => (
             <div
               key={s.k}
-              className={`px-6 py-8 sm:py-10 ${idx % 2 === 0 ? "border-r border-white/15" : ""} ${
+              className={`px-4 py-6 sm:px-6 sm:py-8 md:py-10 ${idx % 2 === 0 ? "border-r border-white/15" : ""} ${
                 idx < 2 ? "border-b border-white/15 lg:border-b-0" : ""
               } ${idx === 1 ? "lg:border-r" : ""}`}
             >
-              <dd className="font-serif text-4xl font-black text-[#F3DFA9] sm:text-5xl lg:text-6xl">
+              <dd className="font-serif text-2xl min-[400px]:text-3xl font-black text-[#F3DFA9] sm:text-5xl lg:text-6xl">
                 {s.v}
               </dd>
               <dt className="mt-3 text-sm font-medium text-white/80 sm:text-base">{s.k}</dt>
@@ -479,7 +478,7 @@ export default function AboutPage() {
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-cover bg-center bg-fixed motion-reduce:bg-scroll"
+          className="absolute inset-0 -z-20 bg-cover bg-center bg-scroll md:bg-fixed motion-reduce:bg-scroll"
           style={{ backgroundImage: `url(${IMG.student})` }}
         />
         <div className="absolute inset-0 -z-10 bg-[#14070B]/80" />

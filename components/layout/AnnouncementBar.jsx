@@ -44,15 +44,15 @@ export default function AnnouncementBar() {
       <div className="relative max-w-[1600px] mx-auto flex items-center min-h-[34px]">
 
         {/* Fixed announcement label */}
-        <div className="relative z-20 shrink-0 flex items-center gap-2 px-3 sm:px-5 h-[34px] bg-gradient-to-r from-[#A30D2D] to-[#850D29] border-r border-[#C5A15B]/40 shadow-lg">
-          <span className="relative flex h-2 w-2">
+        <div className="relative z-20 shrink-0 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 h-[34px] bg-gradient-to-r from-[#A30D2D] to-[#850D29] border-r border-[#C5A15B]/40 shadow-lg">
+          <span className="relative hidden min-[380px]:flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E8C77D] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E8C77D]" />
           </span>
 
           <Bell className="w-3.5 h-3.5 text-[#E8C77D] animate-bounce" />
 
-          <span className="text-[10px] sm:text-[11px] font-bold tracking-[1.2px] whitespace-nowrap">
+          <span className="text-[9.5px] sm:text-[11px] font-bold tracking-[0.8px] sm:tracking-[1.2px] whitespace-nowrap">
             LATEST UPDATES
           </span>
         </div>

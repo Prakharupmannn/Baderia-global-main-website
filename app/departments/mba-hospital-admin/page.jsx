@@ -79,7 +79,7 @@ export default function MbaHospitalAdminPage() {
       `}</style>
 
       {/* ================= FIXED-HEIGHT HEALTHCARE LEADERSHIP ROYAL HERO ================= */}
-      <header className="relative isolate overflow-hidden bg-[#18060C] text-white border-b-2 border-[#C5A15B]/75 min-h-[460px] lg:h-[510px] flex items-center">
+      <header className="relative isolate overflow-hidden bg-[#18060C] text-white border-b-2 border-[#C5A15B]/75 min-h-[460px] lg:min-h-[510px] flex items-center">
         {/* Multi-layered Crimson, Deep Burgundy & Champagne Gold Backdrop */}
         <div className="absolute inset-0 -z-10" aria-hidden="true">
           <div className="absolute inset-0 bg-gradient-to-br from-[#3B0615] via-[#8F0B27] to-[#22040C]" />
