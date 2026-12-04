@@ -102,6 +102,7 @@ export default function HeroSection() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [showPlacementSlide, setShowPlacementSlide] = useState(false);
 
   const videoRef = useRef(null);
   const shouldAutoPlayOnLoadRef = useRef(false);
@@ -186,6 +187,15 @@ export default function HeroSection() {
     }
   }, [sourceIndex, isMobile, reduceMotion, videoFailed]);
 
+  // Switch hero card every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setShowPlacementSlide((prev) => !prev);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   // Play video ONLY when the user clicks the button
   const playVideoNow = useCallback(() => {
     if (isMobile || reduceMotion) return;
@@ -245,7 +255,7 @@ export default function HeroSection() {
   return (
     <section
       aria-label="Institutional Hero Banner"
-      className="relative isolate h-auto min-h-[540px] sm:min-h-[620px] overflow-hidden bg-neutral-900 text-white lg:h-auto lg:min-h-[calc(100svh-53px)]"
+      className="relative isolate h-[100svh] min-h-[540px] overflow-hidden bg-neutral-900 text-white sm:h-auto sm:min-h-[620px] lg:min-h-[calc(100svh-53px)]"
     >
       {/* CINEMATIC BACKGROUND: PHOTO & VIDEO */}
 
@@ -310,7 +320,7 @@ export default function HeroSection() {
 
       {/* MAIN HERO CONTENT */}
 
-      <div className="relative mx-auto flex min-h-[540px] sm:min-h-[620px] max-w-[1600px] flex-col justify-center px-4 pb-32 pt-6 sm:px-6 sm:pb-36 sm:pt-10 lg:h-full lg:min-h-[calc(100svh-53px)] lg:px-12 lg:pb-40 xl:pb-32 lg:pt-8">
+      <div className="relative mx-auto hidden min-h-[540px] max-w-[1600px] flex-col justify-center px-4 pb-32 pt-6 sm:min-h-[620px] sm:px-6 sm:pb-36 sm:pt-10 lg:flex lg:min-h-[calc(100svh-53px)] lg:px-12 lg:pb-40 lg:pt-8 xl:pb-32">
         {/* TOP BADGES */}
 
         <div className="mb-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
@@ -363,144 +373,144 @@ export default function HeroSection() {
           {/* RIGHT SECTION: PERFORMANCE CARD */}
 
           <aside className="lg:col-span-5 xl:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-white/25 bg-black/45 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-md sm:p-5">
-              {/* College Identity Header */}
-
-              <div className="relative mb-3.5 w-full max-w-[590px] overflow-hidden rounded-xl border border-[#D6B36A]/40 bg-gradient-to-r from-[#4B101C]/85 via-[#291017]/80 to-[#4B101C]/70 px-3 py-2.5 shadow-[0_5px_18px_rgba(0,0,0,0.25)]">
-                <div className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-[#E5BD73]/15 blur-2xl" />
-
-                <div className="relative flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F3D58F]/70 bg-gradient-to-br from-[#FFE7A6] via-[#C99A42] to-[#795019] shadow-[0_3px_0_#68451D,0_5px_12px_rgba(0,0,0,0.4)]">
-                    <GraduationCap className="h-5 w-5 text-[#45101B]" />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-0.5 flex items-center gap-1.5">
-                      <Sparkles className="h-3 w-3 shrink-0 text-[#E9C477]" />
-                      <span className="text-[8px] font-black uppercase tracking-[0.19em] text-[#E9C477]">
-                        Baderia Global Institute
-                      </span>
-                    </div>
-
-                    <h3 className="text-[11px] font-black uppercase leading-tight tracking-[0.045em] text-[#FFF0C5] sm:text-xs">
-                      Engineering & Management
-                    </h3>
-                  </div>
-
-                  <div className="shrink-0 rounded-md border border-[#D6AD61]/35 bg-black/25 px-2 py-1 text-center">
-                    <span className="block text-[7px] font-bold tracking-wider text-white/60">
-                      EST.
-                    </span>
-                    <span className="text-[10px] font-black text-[#E9C477]">
-                      2002
-                    </span>
-                  </div>
-                </div>
-
-                <div className="relative mt-2 h-px w-full bg-gradient-to-r from-[#E9C477]/70 via-[#D6AD61]/25 to-transparent" />
-              </div>
-
-              {/* Card Header */}
-
-              <div className="relative flex items-center justify-between border-b border-white/15 pb-2">
-                <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FFD21F]">
-                    Institutional Record
-                  </span>
-
-                  <h2 className="mt-1 text-lg font-extrabold text-white sm:text-xl tracking-tight">
-                    Key Performance Highlights
-                  </h2>
-                </div>
-
+            <div className="relative aspect-[720/671] w-full overflow-hidden rounded-2xl border border-white/25 bg-black/45 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-md">
+              {showPlacementSlide ? (
                 <div
-                  aria-label="Excellence Recognition Badge"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#FFD21F]/50 bg-gradient-to-br from-[#8A0A22] to-[#50071A] text-[#FFD21F] shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
+                  key="placement-slide"
+                  className="absolute inset-0 animate-[heroFade_0.7s_ease-in-out]"
                 >
-                  <Award className="h-6 w-6" />
+                  <img
+                    src="/images/highest-package1.webp"
+                    alt="Siddhant Khare placement achievement - 46.71 LPA"
+                    className="h-full w-full rounded-2xl object-cover"
+                    loading="eager"
+                  />
                 </div>
-              </div>
+              ) : (
+                <div
+                  key="performance-slide"
+                  className="h-full w-full overflow-hidden p-4 animate-[heroFade_0.7s_ease-in-out] sm:p-5"
+                >
+                  {/* College Identity Header */}
 
-              {/* Performance Metrics */}
+                  <div className="relative mb-3.5 w-full max-w-[590px] overflow-hidden rounded-xl border border-[#D6B36A]/40 bg-gradient-to-r from-[#4B101C]/85 via-[#291017]/80 to-[#4B101C]/70 px-3 py-2.5 shadow-[0_5px_18px_rgba(0,0,0,0.25)]">
+                    <div className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-[#E5BD73]/15 blur-2xl" />
 
-              <div className="relative mt-4 grid grid-cols-2 gap-3 sm:gap-3.5">
-                {PERFORMANCE_STATS.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="group rounded-xl border border-white/10 bg-black/40 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FFD21F]/50 hover:bg-black/55 sm:p-4"
-                  >
-                    <div className="flex items-baseline">
-                      <span
-                        className={`font-serif text-2xl font-extrabold tracking-tight sm:text-3xl ${
-                          stat.highlight ? "text-[#FFD21F]" : "text-white"
-                        }`}
-                      >
-                        {stat.value}
+                    <div className="relative flex items-center gap-2.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F3D58F]/70 bg-gradient-to-br from-[#FFE7A6] via-[#C99A42] to-[#795019] shadow-[0_3px_0_#68451D,0_5px_12px_rgba(0,0,0,0.4)]">
+                        <GraduationCap className="h-5 w-5 text-[#45101B]" />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-0.5 flex items-center gap-1.5">
+                          <Sparkles className="h-3 w-3 shrink-0 text-[#E9C477]" />
+                          <span className="text-[8px] font-black uppercase tracking-[0.19em] text-[#E9C477]">
+                            Baderia Global Institute
+                          </span>
+                        </div>
+
+                        <h3 className="text-[11px] font-black uppercase leading-tight tracking-[0.045em] text-[#FFF0C5] sm:text-xs">
+                          Engineering & Management
+                        </h3>
+                      </div>
+
+                      <div className="shrink-0 rounded-md border border-[#D6AD61]/35 bg-black/25 px-2 py-1 text-center">
+                        <span className="block text-[7px] font-bold tracking-wider text-white/60">
+                          EST.
+                        </span>
+                        <span className="text-[10px] font-black text-[#E9C477]">
+                          2002
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="relative mt-2 h-px w-full bg-gradient-to-r from-[#E9C477]/70 via-[#D6AD61]/25 to-transparent" />
+                  </div>
+
+                  {/* Card Header */}
+
+                  <div className="relative flex items-center justify-between border-b border-white/15 pb-2">
+                    <div>
+                      <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FFD21F]">
+                        Institutional Record
                       </span>
 
-                      {stat.unit && (
-                        <span className="ml-1 font-sans text-xs font-bold text-[#FFD21F]">
-                          {stat.unit}
-                        </span>
-                      )}
+                      <h2 className="mt-1 text-lg font-extrabold text-white sm:text-xl tracking-tight">
+                        Key Performance Highlights
+                      </h2>
                     </div>
 
-                    <div className="mt-1 text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-xs">
-                      {stat.label}
-                    </div>
-
-                    <div className="mt-1 text-[10px] font-normal text-white/70 sm:text-[11px]">
-                      {stat.note}
+                    <div
+                      aria-label="Excellence Recognition Badge"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#FFD21F]/50 bg-gradient-to-br from-[#8A0A22] to-[#50071A] text-[#FFD21F] shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
+                    >
+                      <Award className="h-6 w-6" />
                     </div>
                   </div>
-                ))}
-              </div>
 
-              {/* DTE Helpline */}
+                  {/* Performance Metrics */}
 
-              <div className="relative mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#FFD21F]/35 bg-gradient-to-r from-[#8A0A22] to-[#50071A] p-3.5 shadow-lg sm:p-4">
-                <div className="min-w-0">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#FFD21F] sm:text-xs">
-                    DTE MP Counselling Helpline
+                  <div className="relative mt-4 grid grid-cols-2 gap-3 sm:gap-3.5">
+                    {PERFORMANCE_STATS.map((stat) => (
+                      <div
+                        key={stat.label}
+                        className="group rounded-xl border border-white/10 bg-black/40 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FFD21F]/50 hover:bg-black/55 sm:p-4"
+                      >
+                        <div className="flex items-baseline">
+                          <span
+                            className={`font-serif text-2xl font-extrabold tracking-tight sm:text-3xl ${
+                              stat.highlight ? "text-[#FFD21F]" : "text-white"
+                            }`}
+                          >
+                            {stat.value}
+                          </span>
+
+                          {stat.unit && (
+                            <span className="ml-1 font-sans text-xs font-bold text-[#FFD21F]">
+                              {stat.unit}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="mt-1 text-[11px] font-bold uppercase tracking-wider text-white/95 sm:text-xs">
+                          {stat.label}
+                        </div>
+
+                        <div className="mt-1 text-[10px] font-normal text-white/70 sm:text-[11px]">
+                          {stat.note}
+                        </div>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="mt-0.5 truncate text-sm font-extrabold text-white sm:text-base">
-                    {collegeData.contact.counselingHelpline}
+                  {/* DTE Helpline */}
+
+                  <div className="relative mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#FFD21F]/35 bg-gradient-to-r from-[#8A0A22] to-[#50071A] p-3.5 shadow-lg sm:p-4">
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#FFD21F] sm:text-xs">
+                        DTE MP Counselling Helpline
+                      </div>
+
+                      <div className="mt-0.5 truncate text-sm font-extrabold text-white sm:text-base">
+                        {collegeData.contact.counselingHelpline}
+                      </div>
+                    </div>
+
+                    <a
+                      href={`tel:${collegeData.contact.phones[0]}`}
+                      aria-label="Direct dial counselling helpline"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#FFD21F] to-[#E5B50F] text-[#242126] shadow-md transition-transform duration-200 hover:scale-105 active:scale-95"
+                    >
+                      <Phone className="h-5 w-5 fill-current" />
+                    </a>
                   </div>
                 </div>
-
-                <a
-                  href={`tel:${collegeData.contact.phones[0]}`}
-                  aria-label="Direct dial counselling helpline"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-[#FFD21F] to-[#E5B50F] text-[#242126] shadow-md transition-transform duration-200 hover:scale-105 active:scale-95"
-                >
-                  <Phone className="h-5 w-5 fill-current" />
-                </a>
-              </div>
+              )}
             </div>
           </aside>
         </div>
       </div>
 
-      {/* DESKTOP ARROW NAVIGATION */}
-
-      <button
-        type="button"
-        onClick={() => navigateTab(-1)}
-        aria-label="Previous campus highlight"
-        className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white shadow-xl backdrop-blur-md transition-all duration-200 hover:scale-110 hover:border-[#FFD21F] hover:bg-[#640619] lg:flex"
-      >
-        <ChevronLeft className="h-5 w-5" />
-      </button>
-
-      <button
-        type="button"
-        onClick={() => navigateTab(1)}
-        aria-label="Next campus highlight"
-        className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white shadow-xl backdrop-blur-md transition-all duration-200 hover:scale-110 hover:border-[#FFD21F] hover:bg-[#640619] lg:flex"
-      >
-        <ChevronRight className="h-5 w-5" />
-      </button>
 
       {/* WATCH CAMPUS VIDEO BUTTON: DESKTOP ONLY */}
 
@@ -520,10 +530,19 @@ export default function HeroSection() {
 
       <nav
         aria-label="Campus Sections Navigation"
+        data-active-tab={activeTab}
         className="absolute bottom-3 left-0 right-0 z-20 px-3 sm:bottom-4 sm:px-6 lg:px-12"
       >
         <div className="mx-auto flex max-w-[1500px] items-center gap-3">
           {/* Campus tabs are currently hidden, as in your supplied code */}
+          <span className="sr-only">{TABS[activeTab]?.label}</span>
+          <button
+            type="button"
+            onClick={() => selectTab(activeTab)}
+            className="hidden"
+            aria-hidden="true"
+            tabIndex={-1}
+          />
 
           <span
             aria-hidden="true"
@@ -533,6 +552,18 @@ export default function HeroSection() {
       </nav>
 
       <style jsx>{`
+        @keyframes heroFade {
+          from {
+            opacity: 0;
+            transform: scale(0.98);
+          }
+
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
         .hero-brand-motion {
           display: block;
           width: fit-content;
