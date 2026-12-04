@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -37,12 +36,10 @@ const announcements = [
 export default function AnnouncementBar() {
   return (
     <div className="announcement-bar relative z-50 overflow-hidden text-white">
-
       {/* Decorative background */}
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#57091D] via-[#80112F] to-[#57091D]" />
 
       <div className="relative max-w-[1600px] mx-auto flex items-center min-h-[34px]">
-
         {/* Fixed announcement label */}
         <div className="relative z-20 shrink-0 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 h-[34px] bg-gradient-to-r from-[#A30D2D] to-[#850D29] border-r border-[#C5A15B]/40 shadow-lg">
           <span className="relative hidden min-[380px]:flex h-2 w-2">
@@ -59,9 +56,7 @@ export default function AnnouncementBar() {
 
         {/* Scrolling announcements */}
         <div className="flex-1 min-w-0 overflow-hidden group">
-
           <div className="announcement-track flex items-center w-max group-hover:[animation-play-state:paused]">
-
             {[...announcements, ...announcements].map((item, index) => (
               <div
                 key={index}
@@ -89,12 +84,23 @@ export default function AnnouncementBar() {
                 <span className="text-[#C5A15B]/40 ml-2">✦</span>
               </div>
             ))}
-
           </div>
         </div>
 
         {/* Fixed contact section - desktop */}
         <div className="hidden xl:flex relative z-20 shrink-0 items-center gap-4 px-5 h-[34px] bg-[#650C24] border-l border-[#C5A15B]/30 text-[11px]">
+          {/* NAAC Certificate Link */}
+          <a
+            href="/naac_certificate.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-[#E8C77D] hover:text-white font-bold whitespace-nowrap transition-colors animate-bounce"
+          >
+            <GraduationCap className="w-3.5 h-3.5 " />
+            NAAC Accredited
+          </a>
+
+          <span className="text-white/25">|</span>
 
           <a
             href={`tel:${collegeData.contact.phones[0]}`}
@@ -114,7 +120,6 @@ export default function AnnouncementBar() {
             Admissions
           </a>
         </div>
-
       </div>
 
       <style jsx>{`
@@ -138,7 +143,6 @@ export default function AnnouncementBar() {
           }
         }
       `}</style>
-
     </div>
   );
 }

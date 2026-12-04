@@ -3,6 +3,7 @@ import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import RouteLoader from "@/components/common/RouteLoader"; // NEW
+import Chatbot from "@/components/chatbot/Chatbot";
 
 export const metadata = {
   title: {
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Footer />
+        <Chatbot />
       </body>
     </html>
   );

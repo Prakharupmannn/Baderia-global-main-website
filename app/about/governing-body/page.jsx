@@ -18,6 +18,7 @@ import {
   Crown,
   CalendarCheck,
 } from "lucide-react";
+import Image from "next/image";
 import { collegeData } from "@/lib/data/collegeData";
 
 export const metadata = {
@@ -28,12 +29,24 @@ export const metadata = {
 
 /* ───────── Helpers ───────── */
 
-const honorifics = ["mr.", "mrs.", "ms.", "dr.", "prof.", "nominee", "late", "shri", "er."];
+const honorifics = [
+  "mr.",
+  "mrs.",
+  "ms.",
+  "dr.",
+  "prof.",
+  "nominee",
+  "late",
+  "shri",
+  "er.",
+];
 
 function getInitials(name = "") {
   const parts = name
     .split(" ")
-    .filter((p) => p && !honorifics.includes(p.toLowerCase()) && !p.startsWith("("));
+    .filter(
+      (p) => p && !honorifics.includes(p.toLowerCase()) && !p.startsWith("("),
+    );
   const out = parts
     .slice(0, 2)
     .map((p) => p[0])
@@ -72,7 +85,8 @@ function DotGrid({ className = "" }) {
     <div
       className={`pointer-events-none absolute ${className}`}
       style={{
-        backgroundImage: "radial-gradient(circle, #C5A15B 1.5px, transparent 1.7px)",
+        backgroundImage:
+          "radial-gradient(circle, #C5A15B 1.5px, transparent 1.7px)",
         backgroundSize: "9px 9px",
         WebkitMaskImage: "linear-gradient(135deg, #000 0%, transparent 75%)",
         maskImage: "linear-gradient(135deg, #000 0%, transparent 75%)",
@@ -103,7 +117,10 @@ function CouncilRoundTable({ members }) {
       />
 
       {/* spokes */}
-      <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 h-full w-full">
+      <svg
+        viewBox={`0 0 ${size} ${size}`}
+        className="absolute inset-0 h-full w-full"
+      >
         {members.map((_, i) => {
           const a = (i / members.length) * Math.PI * 2 - Math.PI / 2;
           return (
@@ -151,10 +168,15 @@ function CouncilRoundTable({ members }) {
               className={`float-card flex items-center justify-center rounded-full bg-gradient-to-br from-[#F7E3A8] via-[#E6C677] to-[#B8892F] p-[3px] shadow-xl shadow-black/40 transition-transform duration-300 group-hover/seat:scale-110 ${
                 lead ? "h-[62px] w-[62px]" : "h-[52px] w-[52px]"
               }`}
-              style={{ "--r": "0deg", animation: `floaty ${5 + (i % 4)}s ease-in-out ${i * 0.3}s infinite` }}
+              style={{
+                "--r": "0deg",
+                animation: `floaty ${5 + (i % 4)}s ease-in-out ${i * 0.3}s infinite`,
+              }}
             >
               <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#2A050F] to-[#A30D2D] text-[#F7E3A8]">
-                <span className={`font-serif font-black leading-none ${lead ? "text-sm" : "text-xs"}`}>
+                <span
+                  className={`font-serif font-black leading-none ${lead ? "text-sm" : "text-xs"}`}
+                >
                   {getInitials(m.name)}
                 </span>
                 <Icon className="mt-0.5 h-2.5 w-2.5 opacity-80" />
@@ -189,13 +211,28 @@ function PresidingCard({ m, idx }) {
               className="spin-ring absolute inset-0 rounded-full border border-dashed border-[#C5A15B]/80"
               style={{ animation: "spinSlow 30s linear infinite" }}
             />
-            <div className="spin-ring absolute inset-0" style={{ animation: "spinSlow 30s linear infinite" }}>
+            <div
+              className="spin-ring absolute inset-0"
+              style={{ animation: "spinSlow 30s linear infinite" }}
+            >
               <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C5A15B] shadow-[0_0_12px_#E6C677]" />
             </div>
             <div className="relative z-10 flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-[#FFF1B8] via-[#C5A15B] to-[#8C6A22] p-[4px] shadow-[0_18px_35px_-8px_rgba(0,0,0,0.45)]">
               <div className="flex h-full w-full items-center justify-center rounded-full bg-white p-1">
-                <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#2A050F] via-[#5E0A1F] to-[#A30D2D] font-serif text-3xl font-black text-[#F7E3A8] shadow-inner">
-                  {getInitials(m.name)}
+                <div className="relative h-full w-full overflow-hidden rounded-full bg-white shadow-inner">
+                  {m.img ? (
+                    <Image
+                      src={m.img}
+                      alt={m.name}
+                      fill
+                      sizes="112px"
+                      className="rounded-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#2A050F] via-[#5E0A1F] to-[#A30D2D] font-serif text-3xl font-black text-[#F7E3A8]">
+                      {getInitials(m.name)}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -271,14 +308,48 @@ function SeatCard({ m, idx }) {
 
 export default function GoverningBodyPage() {
   const members = [
-    { name: "Mr. Saurabh Baderia", role: "Chairman / President", category: "Trust Nominee & Educationist" },
-    { name: "Dr. Rajiv Khatri", role: "Member Secretary & Director", category: "Institutional Head & Ex-Officio" },
-    { name: "Nominee AICTE (Central)", role: "Council Member", category: "All India Council for Technical Education, New Delhi" },
-    { name: "Nominee RGPV Bhopal", role: "University Representative", category: "State Technological University, Bhopal" },
-    { name: "Nominee DTE MP", role: "State Govt. Representative", category: "Directorate of Technical Education, MP" },
-    { name: "Industrialist Nominee", role: "Corporate Advisor", category: "Leading IT / Manufacturing Sector Nominee" },
-    { name: "Dr. Arun Khare", role: "Faculty Representative", category: "Professor & HOD, Civil Engineering" },
-    { name: "Prof. Saurabh Sharma", role: "Faculty Representative", category: "Associate Professor & HOD, CSE" },
+    {
+      name: "Mr. Saurabh Baderia",
+      role: "Chairman / President",
+      category: "Trust Nominee & Educationist",
+      img: "/images/about/SB.jpg",
+    },
+    {
+      name: "Dr. Rajiv Khatri",
+      role: "Member Secretary & Director",
+      category: "Institutional Head & Ex-Officio",
+      img: "/images/director-sir.webp",
+    },
+    {
+      name: "Nominee AICTE (Central)",
+      role: "Council Member",
+      category: "All India Council for Technical Education, New Delhi",
+    },
+    {
+      name: "Nominee RGPV Bhopal",
+      role: "University Representative",
+      category: "State Technological University, Bhopal",
+    },
+    {
+      name: "Nominee DTE MP",
+      role: "State Govt. Representative",
+      category: "Directorate of Technical Education, MP",
+    },
+    {
+      name: "Industrialist Nominee",
+      role: "Corporate Advisor",
+      category: "Leading IT / Manufacturing Sector Nominee",
+    },
+    {
+      name: "Dr. Arun Khare",
+      role: "Faculty Representative",
+      category: "Professor & HOD, Civil Engineering",
+    },
+    {
+      name: "Prof. Saurabh Sharma",
+      role: "Faculty Representative",
+      category: "Associate Professor & HOD, CSE",
+    },
   ];
 
   const stats = [
@@ -341,7 +412,10 @@ export default function GoverningBodyPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pt-14">
           <nav className="rise mb-8 flex items-center gap-2 text-xs text-white/70">
-            <Link href="/" className="inline-flex items-center gap-1.5 transition hover:text-white">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 transition hover:text-white"
+            >
               <Home className="h-3.5 w-3.5" /> Home
             </Link>
             <ChevronRight className="h-3 w-3 text-white/40" />
@@ -378,7 +452,10 @@ export default function GoverningBodyPage() {
                 educational standards.
               </p>
 
-              <div className="rise flex flex-wrap items-center gap-4 pt-1" style={{ animationDelay: "0.3s" }}>
+              <div
+                className="rise flex flex-wrap items-center gap-4 pt-1"
+                style={{ animationDelay: "0.3s" }}
+              >
                 <a
                   href="#council"
                   className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F7E3A8] to-[#C5A15B] px-7 py-3.5 text-sm font-extrabold text-[#2A050F] shadow-xl shadow-black/30 transition-all hover:-translate-y-0.5 hover:shadow-2xl"
@@ -394,11 +471,19 @@ export default function GoverningBodyPage() {
                 </a>
               </div>
 
-              <div className="rise grid max-w-xl grid-cols-1 min-[380px]:grid-cols-3 gap-3 pt-3" style={{ animationDelay: "0.4s" }}>
+              <div
+                className="rise grid max-w-xl grid-cols-1 min-[380px]:grid-cols-3 gap-3 pt-3"
+                style={{ animationDelay: "0.4s" }}
+              >
                 {stats.map(({ value, label, Icon }) => (
-                  <div key={label} className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+                  <div
+                    key={label}
+                    className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"
+                  >
                     <Icon className="mb-2 h-4 w-4 text-[#E6C677]" />
-                    <div className="font-serif text-2xl font-black text-white sm:text-3xl">{value}</div>
+                    <div className="font-serif text-2xl font-black text-white sm:text-3xl">
+                      {value}
+                    </div>
                     <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/65 sm:text-[11px]">
                       {label}
                     </div>
@@ -420,7 +505,8 @@ export default function GoverningBodyPage() {
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.35]"
           style={{
-            backgroundImage: "radial-gradient(circle, #C5A15B33 1px, transparent 1.2px)",
+            backgroundImage:
+              "radial-gradient(circle, #C5A15B33 1px, transparent 1.2px)",
             backgroundSize: "28px 28px",
           }}
         />
@@ -436,10 +522,17 @@ export default function GoverningBodyPage() {
             </div>
             <h2 className="font-serif text-3xl font-semibold leading-tight text-[#12395B] sm:text-5xl">
               Global Nature Care Sangathan&apos;s{" "}
-              <span className="italic text-[#B08A3E]">Group of Institutions (GNCSGI)</span>
+              <span className="italic text-[#B08A3E]">
+                Group of Institutions (GNCSGI)
+              </span>
             </h2>
             <p className="text-sm leading-relaxed text-[#6B665F] sm:text-base">
-              The Governing Body of Baderia Global Institute of Engineering &amp; Management comprises eminent educationists, government and university nominees, distinguished researchers, and industry stalwarts. Meeting on a quarterly schedule, the Council reviews academic performance, infrastructure development, recruitment, financial allocations, and research initiatives.
+              The Governing Body of Baderia Global Institute of Engineering
+              &amp; Management comprises eminent educationists, government and
+              university nominees, distinguished researchers, and industry
+              stalwarts. Meeting on a quarterly schedule, the Council reviews
+              academic performance, infrastructure development, recruitment,
+              financial allocations, and research initiatives.
             </p>
             <div className="flex items-center justify-center gap-3">
               <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#C5A15B]" />
@@ -515,7 +608,8 @@ export default function GoverningBodyPage() {
                 <Eyebrow icon={Scale}>Functions &amp; Responsibilities</Eyebrow>
               </div>
               <h3 className="font-serif text-3xl font-semibold leading-tight text-[#12395B] sm:text-5xl">
-                Pillars of <span className="italic text-[#B08A3E]">Governance</span>
+                Pillars of{" "}
+                <span className="italic text-[#B08A3E]">Governance</span>
               </h3>
             </div>
 
@@ -561,7 +655,9 @@ export default function GoverningBodyPage() {
                         {title}
                       </h4>
                       <div className="mx-auto my-4 h-px w-14 bg-gradient-to-r from-transparent via-[#C5A15B] to-transparent" />
-                      <p className="text-sm leading-relaxed text-[#6B665F]">{desc}</p>
+                      <p className="text-sm leading-relaxed text-[#6B665F]">
+                        {desc}
+                      </p>
                     </div>
                   </div>
 

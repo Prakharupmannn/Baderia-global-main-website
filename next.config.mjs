@@ -3,7 +3,7 @@
 const nextConfig = {
   reactStrictMode: true,
 
-  allowedDevOrigins: ["192.168.2.15"],
+  allowedDevOrigins: ["192.168.2.6"],
 
   experimental: {
     cpus: 1,
