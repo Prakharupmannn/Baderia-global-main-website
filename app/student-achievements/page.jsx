@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import PageHeader from "@/components/common/PageHeader";
+import CompactPageHero from "@/components/common/CompactPageHero";
 import {
   Trophy,
   Medal,
@@ -23,14 +23,31 @@ export const metadata = {
 export default function StudentAchievementsPage() {
   return (
     <div className="bg-[#FFFCF7] text-[#242126]">
-      <PageHeader
-        badge="Hall of Excellence"
-        title="Student Achievements"
-        subtitle="Recognizing our scholars, NCC cadets, innovators, and athletes who bring national laurels to Baderia Global Engineering College."
+      <CompactPageHero
         breadcrumbs={[
           { label: "Admissions", href: "/admissions" },
           { label: "Student Achievements" },
         ]}
+        badge="Hall of Excellence"
+        title="Student Achievements"
+        subtitle="Recognizing our scholars, NCC cadets, innovators, and athletes who bring national laurels to Baderia Global Engineering College."
+        watermark="LAURELS"
+        pillText="Verified Honor Roll"
+        cardEyebrow="Hall of Excellence"
+        cardTitle="Campus Laureates"
+        iconName="Trophy"
+        highlights={[
+          {
+            value: String(studentAchievementsData.highlights.length),
+            label: "Milestones",
+          },
+          {
+            value: String(studentAchievementsData.nccCadets.length),
+            label: "NCC Cadets",
+          },
+          { value: "RDC • TSC", label: "National Honors" },
+        ]}
+        bottomEdgeColor="text-[#FFFCF7]"
       />
 
       {/* 4 Milestone Highlights */}

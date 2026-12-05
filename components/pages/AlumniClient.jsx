@@ -1,19 +1,37 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import {
   Users,
   Sparkles,
-  ExternalLink,
   Search,
   Building2,
   GraduationCap,
   Award,
   HeartHandshake,
   X,
+  Home,
+  ChevronRight,
+  CheckCircle2,
 } from "lucide-react";
 import { alumniData } from "@/lib/data/extraPagesData";
+
+/* Decorative patterns matching the hero design system */
+const gridPattern = {
+  backgroundImage:
+    "linear-gradient(rgba(197,161,91,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(197,161,91,0.14) 1px, transparent 1px)",
+  backgroundSize: "44px 44px",
+  maskImage: "radial-gradient(ellipse at 70% 40%, black 25%, transparent 75%)",
+  WebkitMaskImage:
+    "radial-gradient(ellipse at 70% 40%, black 25%, transparent 75%)",
+};
+
+const outlineText = {
+  WebkitTextStroke: "1.5px rgba(231,201,135,0.30)",
+  color: "transparent",
+};
 
 /* ---------- Scroll reveal wrapper ---------- */
 function Reveal({ children, delay = 0, className = "" }) {
@@ -107,15 +125,46 @@ export default function AlumniClient() {
       .join("")
       .toUpperCase();
 
+  const quickHighlights = [
+    { value: String(alumniData.prideAlumni.length), label: "Pride Alumni" },
+    { value: String(alumniData.objectives.length), label: "Objectives" },
+    { value: String(alumniData.meetGallery.length), label: "Meet Photos" },
+  ];
+
   return (
     <div className="bg-[#FFFCF7] text-[#242126] overflow-x-hidden">
       {/* Local keyframes */}
       <style>{`
+        @keyframes heroFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-7px); }
+        }
+        @keyframes heroFloatReverse {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(6px); }
+        }
+        @keyframes heroSpin { to { transform: rotate(360deg); } }
+        @keyframes heroSpinReverse { to { transform: rotate(-360deg); } }
+        @keyframes heroSweep {
+          0% { transform: translateX(-120%) skewX(-20deg); }
+          60%, 100% { transform: translateX(320%) skewX(-20deg); }
+        }
+        @keyframes heroPulse {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(231,201,135,0.5); }
+          50% { box-shadow: 0 0 0 12px rgba(231,201,135,0); }
+        }
         @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
         @keyframes pulseGlow { 0%,100%{opacity:.35; transform:scale(1)} 50%{opacity:.6; transform:scale(1.12)} }
         @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
         @keyframes fadeUp { from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:translateY(0)} }
         @keyframes zoomIn { from{opacity:0; transform:scale(.94)} to{opacity:1; transform:scale(1)} }
+
+        .hero-float { animation: heroFloat 5s ease-in-out infinite; }
+        .hero-float-rev { animation: heroFloatReverse 6s ease-in-out infinite; }
+        .hero-spin { animation: heroSpin 65s linear infinite; }
+        .hero-spin-rev { animation: heroSpinReverse 45s linear infinite; }
+        .hero-sweep { animation: heroSweep 4.5s ease-in-out infinite; }
+        .hero-pulse { animation: heroPulse 2.8s ease-out infinite; }
         .anim-floaty{animation:floaty 6s ease-in-out infinite}
         .anim-glow{animation:pulseGlow 7s ease-in-out infinite}
         .anim-fadeup{animation:fadeUp .9s ease-out both}
@@ -126,125 +175,161 @@ export default function AlumniClient() {
           -webkit-background-clip:text; background-clip:text; color:transparent;
           animation:shimmer 6s linear infinite;
         }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-float, .hero-float-rev, .hero-spin, .hero-spin-rev, .hero-sweep, .hero-pulse { animation: none; }
+        }
       `}</style>
 
-      {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#1a030a] via-[#720D27] to-[#A30D2D] text-white">
-        {/* grid */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        {/* glowing orbs */}
-        <div className="anim-glow pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-[#E6C677]/30 blur-3xl" />
-        <div
-          className="anim-glow pointer-events-none absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-[#ff4d6d]/25 blur-3xl"
-          style={{ animationDelay: "2s" }}
-        />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFFCF7]/10 to-transparent" />
+      {/* ================= SHOWSTOPPER COMPACT HERO ================= */}
+      <header className="relative isolate overflow-hidden bg-[#1B0A10] text-white min-h-[355px] sm:min-h-[385px] lg:h-[385px] flex items-center py-8 lg:py-0">
+        {/* Multi-layered luxury background */}
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#2A0610] via-[#8C0B26] to-[#1B0A10]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(231,201,135,0.45),transparent_48%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_95%,rgba(0,0,0,0.75),transparent_55%)]" />
+          <div className="absolute inset-0" style={gridPattern} />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6 anim-fadeup">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E6C677]/50 bg-[#E6C677]/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#F7E3A8] backdrop-blur-md shadow-[0_0_30px_-5px_rgba(230,198,119,0.5)]">
-                <Sparkles className="h-3.5 w-3.5" />
-                {alumniData.shortName}
+          {/* Diagonal champagne-gold light beams */}
+          <div className="absolute -top-20 left-[36%] h-[155%] w-24 rotate-[20deg] bg-gradient-to-b from-[#E7C987]/28 via-[#E7C987]/5 to-transparent blur-xl" />
+          <div className="absolute -top-20 left-[45%] h-[155%] w-7 rotate-[20deg] bg-gradient-to-b from-white/25 via-white/5 to-transparent blur-md" />
+          <div className="absolute -top-20 right-[16%] h-[155%] w-16 rotate-[20deg] bg-gradient-to-b from-[#C5A15B]/20 via-transparent to-transparent blur-xl" />
+
+          {/* Aurora glow blobs */}
+          <div className="absolute -top-24 right-8 w-[380px] h-[380px] rounded-full bg-[#C5A15B]/25 blur-3xl" />
+          <div className="absolute -bottom-32 -left-20 w-[340px] h-[340px] rounded-full bg-[#A30D2D]/55 blur-3xl" />
+
+          {/* Dual counter-rotating gold celestial rings */}
+          <svg
+            className="hero-spin absolute -right-36 top-1/2 -translate-y-1/2 w-[540px] h-[540px] opacity-40 hidden md:block"
+            viewBox="0 0 400 400"
+            fill="none"
+          >
+            <circle cx="200" cy="200" r="195" stroke="#E7C987" strokeWidth="1" strokeDasharray="2 9" />
+            <circle cx="200" cy="200" r="165" stroke="#C5A15B" strokeWidth="0.7" strokeDasharray="6 6" />
+            <circle cx="395" cy="200" r="4" fill="#E7C987" />
+            <circle cx="200" cy="5" r="3" fill="#fff" fillOpacity="0.85" />
+          </svg>
+          <svg
+            className="hero-spin-rev absolute -right-20 top-1/2 -translate-y-1/2 w-[410px] h-[410px] opacity-30 hidden md:block"
+            viewBox="0 0 400 400"
+            fill="none"
+          >
+            <circle cx="200" cy="200" r="180" stroke="#E7C987" strokeWidth="0.9" strokeDasharray="1 8" />
+            <circle cx="20" cy="200" r="3.5" fill="#C5A15B" />
+          </svg>
+
+          {/* Outlined architectural watermark */}
+          <span
+            className="absolute -bottom-6 left-4 sm:left-10 font-serif font-black leading-none select-none text-[82px] sm:text-[135px] lg:text-[175px] whitespace-nowrap"
+            style={outlineText}
+          >
+            ALUMNI
+          </span>
+        </div>
+
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-7 space-y-4">
+              {/* Top Row: Breadcrumbs + Gold Sweep Badge */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <nav
+                  aria-label="Breadcrumb"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/80 bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-3.5 py-1.5"
+                >
+                  <Link href="/" className="flex items-center gap-1 hover:text-[#E7C987] transition-colors">
+                    <Home className="w-3 h-3" /> Home
+                  </Link>
+                  <ChevronRight className="w-3 h-3 text-white/40" />
+                  <Link href="/admissions" className="hover:text-[#E7C987] transition-colors">
+                    Admissions
+                  </Link>
+                  <ChevronRight className="w-3 h-3 text-white/40" />
+                  <span className="text-[#E7C987] font-semibold">Alumni</span>
+                </nav>
+
+                <span className="relative overflow-hidden inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#1B0A10] bg-gradient-to-r from-[#E7C987] via-[#C5A15B] to-[#E7C987] px-4 py-1.5 rounded-full shadow-lg shadow-[#C5A15B]/35">
+                  <span className="hero-sweep absolute inset-y-0 left-0 w-10 bg-white/60 blur-sm" aria-hidden="true" />
+                  <Sparkles className="relative w-3 h-3" />
+                  <span className="relative">{alumniData.shortName}</span>
+                </span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-6xl font-black leading-[1.05] tracking-tight shimmer-text drop-shadow-lg">
-                {alumniData.associationName}
+              {/* Title */}
+              <h1 className="font-serif font-extrabold leading-[1.06] tracking-tight text-2xl sm:text-4xl lg:text-[2.85rem]">
+                <span className="bg-gradient-to-b from-white via-white to-[#F3DDE2] bg-clip-text text-transparent">
+                  {alumniData.associationName}
+                </span>
               </h1>
 
-              <div className="h-1 w-28 rounded-full bg-gradient-to-r from-[#F7E3A8] to-transparent" />
+              {/* Gold divider */}
+              <div className="flex items-center gap-2" aria-hidden="true">
+                <span className="h-[3px] w-24 rounded-full bg-gradient-to-r from-[#E7C987] to-[#C5A15B]" />
+                <span className="h-[3px] w-5 rounded-full bg-[#C5A15B]/70" />
+                <span className="h-[3px] w-1.5 rounded-full bg-[#C5A15B]/40" />
+              </div>
 
-              <p className="text-sm sm:text-lg text-white/90 leading-relaxed max-w-2xl">
+              {/* Subtitle */}
+              <p className="max-w-xl text-xs sm:text-sm leading-relaxed text-white/85 border-l-2 border-[#E7C987]/75 pl-4 line-clamp-2">
                 {alumniData.overview}
               </p>
-
-              <div className="flex flex-wrap gap-4 pt-3">
-                <a
-                  href={alumniData.portalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#F7E3A8] via-[#E6C677] to-[#C5A15B] px-6 py-3.5 text-xs sm:text-sm font-extrabold text-[#2A050F] shadow-[0_10px_40px_-10px_rgba(230,198,119,0.8)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_-10px_rgba(230,198,119,0.95)]"
-                >
-                  Official Alumni Network Portal
-                  <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </a>
-                <a
-                  href="#pride-alumni"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/20 hover:border-[#E6C677]/60"
-                >
-                  Explore Pride Alumni
-                </a>
-              </div>
-
-              {/* derived stats (from your data, no new data) */}
-              <div className="flex flex-wrap gap-4 pt-4">
-                <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md">
-                  <Users className="h-5 w-5 text-[#F7E3A8]" />
-                  <div>
-                    <p className="text-xl font-black leading-none">
-                      {alumniData.prideAlumni.length}
-                    </p>
-                    <p className="text-[10px] uppercase tracking-wider text-white/70">
-                      Pride Alumni
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md">
-                  <HeartHandshake className="h-5 w-5 text-[#F7E3A8]" />
-                  <div>
-                    <p className="text-xl font-black leading-none">
-                      {alumniData.objectives.length}
-                    </p>
-                    <p className="text-[10px] uppercase tracking-wider text-white/70">
-                      Core Objectives
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md">
-                  <Award className="h-5 w-5 text-[#F7E3A8]" />
-                  <div>
-                    <p className="text-xl font-black leading-none">
-                      {alumniData.meetGallery.length}
-                    </p>
-                    <p className="text-[10px] uppercase tracking-wider text-white/70">
-                      Meet Moments
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            <div className="lg:col-span-5 anim-fadeup" style={{ animationDelay: "0.2s" }}>
-              <div className="anim-floaty relative">
-                {/* gold glow frame */}
-                <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#F7E3A8] via-[#C5A15B] to-[#A30D2D] opacity-70 blur-xl" />
-                <div className="relative overflow-hidden rounded-3xl border-2 border-[#E6C677]/60 shadow-2xl ring-4 ring-white/10">
-                  <Image
-                    src="/images/alumni/meet-1.jpg"
-                    alt="GEMAA Annual Alumni Meet"
-                    width={680}
-                    height={440}
-                    className="h-72 sm:h-96 w-full object-cover transition-transform duration-700 hover:scale-105"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A050F]/90 via-transparent to-transparent" />
-                  <p className="absolute bottom-4 left-4 right-4 text-xs sm:text-sm font-bold text-[#F7E3A8]">
-                    Annual Alumni Meet • December / June Homecoming &amp; Global
-                    Jewels Felicitation
-                  </p>
+            {/* Right: Floating Glassmorphic Knowledge Hub Card */}
+            <div className="lg:col-span-5 hidden lg:block" aria-hidden="true">
+              <div className="relative ml-auto w-[340px]">
+                {/* Floating top-right mini pill */}
+                <div className="hero-float-rev absolute -top-4 -right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E7C987] to-[#C5A15B] text-[#1B0A10] px-3 py-1 text-[10px] font-extrabold shadow-lg shadow-black/40">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>Official Network</span>
+                </div>
+
+                {/* Main Glassmorphic Card */}
+                <div className="hero-float rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-4 shadow-2xl shadow-black/45 space-y-3.5">
+                  <div className="flex items-center gap-3 border-b border-white/15 pb-3">
+                    <span className="hero-pulse w-10 h-10 rounded-xl bg-gradient-to-br from-[#E7C987] to-[#B8903F] text-[#2A0610] flex items-center justify-center shadow-md shrink-0">
+                      <Users className="w-5 h-5" />
+                    </span>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-[#E7C987] font-bold">
+                        Alumni Association
+                      </p>
+                      <p className="text-xs font-serif font-bold text-white">
+                        Globalians Worldwide
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Quick Highlight Chips */}
+                  <div className="grid grid-cols-3 gap-2">
+                    {quickHighlights.map((item, i) => (
+                      <div
+                        key={i}
+                        className="rounded-xl bg-black/30 border border-white/10 px-2.5 py-2 text-center"
+                      >
+                        <p className="text-[11px] font-extrabold font-serif text-[#E7C987] leading-tight">
+                          {item.value}
+                        </p>
+                        <p className="text-[9px] text-white/75 mt-0.5 font-medium">
+                          {item.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+
+        {/* Slanted bottom edge + glowing gold hairline */}
+        <div className="absolute bottom-0 inset-x-0" aria-hidden="true">
+          <div className="h-[2.5px] bg-gradient-to-r from-transparent via-[#E7C987] to-transparent" />
+          <svg viewBox="0 0 1440 50" preserveAspectRatio="none" className="block w-full h-8 sm:h-11 text-[#FFFCF7]">
+            <path fill="currentColor" d="M0,50 L0,30 L1440,0 L1440,50 Z" />
+          </svg>
+        </div>
+      </header>
 
       {/* ================= AIM & OBJECTIVES ================= */}
       <section className="relative py-16 lg:py-24 border-b border-[#C5A15B]/20 overflow-hidden">
@@ -523,7 +608,7 @@ export default function AlumniClient() {
       {/* ================= LIGHTBOX ================= */}
       {lightboxImg && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#12020a]/90 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[9999]  flex items-center justify-center bg-[#12020a]/90 p-4 backdrop-blur-md"
           onClick={() => setLightboxImg(null)}
         >
           <div

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import PageHeader from "@/components/common/PageHeader";
+import CompactPageHero from "@/components/common/CompactPageHero";
 import {
   CreditCard,
   Smartphone,
@@ -32,14 +32,28 @@ const MODE_ICONS = {
 export default function DigitalPaymentPage() {
   return (
     <div className="bg-[#FFFCF7] text-[#242126]">
-      <PageHeader
-        badge="Accounts & Fee Mandate"
-        title="Digital Fee Payment"
-        subtitle="Official Registrar notice on 100% digital academic and examination fee payments through authorized online channels and the My Global App."
+      <CompactPageHero
         breadcrumbs={[
           { label: "Admissions", href: "/admissions" },
           { label: "Digital Payment" },
         ]}
+        badge="Accounts & Fee Mandate"
+        title="Digital Fee Payment"
+        subtitle="Official Registrar notice on 100% digital academic and examination fee payments through authorized online channels and the My Global App."
+        watermark="CASHLESS"
+        pillText="100% Digital"
+        cardEyebrow="Accounts & Fee Desk"
+        cardTitle="Authorized Channels"
+        iconName="CreditCard"
+        highlights={[
+          {
+            value: String(digitalPaymentData.acceptedModes.length),
+            label: "Online Modes",
+          },
+          { value: "0% Cash", label: "Mandate Policy" },
+          { value: "My Global", label: "App Portal" },
+        ]}
+        bottomEdgeColor="text-[#FFFCF7]"
       />
 
       {/* Strict No-Cash Mandate Banner */}

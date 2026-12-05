@@ -1,4 +1,3 @@
-import PageHeader from "@/components/common/PageHeader";
 import BlogsClient from "@/components/pages/BlogsClient";
 
 export const metadata = {
@@ -8,19 +7,6 @@ export const metadata = {
 };
 
 export default function BlogsPage() {
-  return (
-    <>
-      <PageHeader
-        badge="Academic News & Insights"
-        title="BGIEM Campus Blogs"
-        subtitle="Explore institutional stories, computer science insights, and academic perspectives from Baderia Global Institute of Engineering & Management."
-        breadcrumbs={[
-          { label: "Admissions", href: "/admissions" },
-          { label: "Blogs" },
-        ]}
-      />
-      <BlogsClient />
-    </>
-  );
+  return <BlogsClient />;
 }
 

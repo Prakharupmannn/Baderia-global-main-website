@@ -17,6 +17,7 @@ import {
   FileText,
 } from "lucide-react";
 import { studentVerificationData } from "@/lib/data/extraPagesData";
+import CompactPageHero from "@/components/common/CompactPageHero";
 
 /* ---------- Field wrapper (label + control) ---------- */
 function Field({ label, required, className = "", children }) {
@@ -231,7 +232,28 @@ export default function StudentVerificationClient() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#F7F9FC] py-14 text-[#242126] lg:py-20">
+    <>
+      <CompactPageHero
+        breadcrumbs={[
+          { label: "Admissions", href: "/admissions" },
+          { label: "Student Verification" },
+        ]}
+        badge="Registrar & Examination Cell"
+        title="Student Verification"
+        subtitle={studentVerificationData.subtitle}
+        watermark="VERIFY"
+        pillText="Official Portal"
+        cardEyebrow="Academic Records"
+        cardTitle="Credential Verification"
+        iconName="ShieldCheck"
+        highlights={[
+          { value: "3 Steps", label: "Form Flow" },
+          { value: "RGPV", label: "Tech Records" },
+          { value: "RDVV", label: "MBA Records" },
+        ]}
+        bottomEdgeColor="text-[#F7F9FC]"
+      />
+      <section className="relative overflow-hidden bg-[#F7F9FC] py-14 text-[#242126] lg:py-20">
       <style>{`
         @keyframes svFadeUp { from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:translateY(0)} }
         @keyframes svStamp { 0%{opacity:0; transform:rotate(-18deg) scale(2.2)} 60%{opacity:1; transform:rotate(-12deg) scale(.92)} 100%{opacity:.95; transform:rotate(-12deg) scale(1)} }
@@ -810,5 +832,6 @@ export default function StudentVerificationClient() {
         </div>
       </div>
     </section>
+    </>
   );
 }

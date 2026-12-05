@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Briefcase,
   MapPin,
@@ -18,10 +17,10 @@ import {
   ArrowRight,
   Download,
   Building2,
-  Sparkles,
   Upload,
 } from "lucide-react";
 import { careerData } from "@/lib/data/extraPagesData";
+import CompactPageHero from "@/components/common/CompactPageHero";
 
 /* ---------- Scroll reveal ---------- */
 function Reveal({ children, delay = 0, className = "" }) {
@@ -160,132 +159,26 @@ export default function CareerClient() {
       `}</style>
 
       {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#14030a] via-[#5c0a20] to-[#A30D2D] text-white">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage:
-              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-          }}
-        />
-        <div className="c-aurora pointer-events-none absolute -left-24 -top-32 h-[26rem] w-[26rem] rounded-full bg-[#E6C677]/30 blur-3xl" />
-        <div
-          className="c-aurora pointer-events-none absolute -bottom-40 right-10 h-[30rem] w-[30rem] rounded-full bg-[#ff4d6d]/25 blur-3xl"
-          style={{ animationDelay: "3s" }}
-        />
-        <div
-          className="c-aurora pointer-events-none absolute right-1/3 top-10 h-72 w-72 rounded-full bg-[#12395B]/50 blur-3xl"
-          style={{ animationDelay: "6s" }}
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-28">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="c-fadeup space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E6C677]/50 bg-[#E6C677]/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#F7E3A8] shadow-[0_0_30px_-5px_rgba(230,198,119,0.5)] backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5" />
-                Careers at Baderia Global
-              </div>
-
-              <h1 className="font-serif text-4xl font-black leading-[1.05] tracking-tight drop-shadow-lg sm:text-6xl">
-                Build Your Career With{" "}
-                <span className="c-shimmer italic">BGIEM Jabalpur</span>
-              </h1>
-
-              <div className="h-1 w-28 rounded-full bg-gradient-to-r from-[#F7E3A8] to-transparent" />
-
-              <p className="max-w-2xl text-sm leading-relaxed text-white/90 sm:text-lg">
-                Join Baderia Global Institute of Engineering &amp; Management — a
-                NAAC B+ Accredited institution nurturing future engineers,
-                technologists, and management leaders since 2002.
-              </p>
-
-              <div className="flex flex-wrap gap-4 pt-3">
-                <a
-                  href="#current-openings"
-                  className="group inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#F7E3A8] via-[#E6C677] to-[#C5A15B] px-6 py-3.5 text-xs font-extrabold text-[#2A050F] shadow-[0_10px_40px_-10px_rgba(230,198,119,0.85)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_-10px_rgba(230,198,119,0.95)] sm:text-sm"
-                >
-                  View Current Openings
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-                <a
-                  href="/documents/Employment_Rules.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3.5 text-xs font-bold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#E6C677]/60 hover:bg-white/20 sm:text-sm"
-                >
-                  <Download className="h-4 w-4 text-[#F7E3A8]" />
-                  Employment Rules (PDF)
-                </a>
-              </div>
-
-              {/* derived from your data */}
-              <div className="flex flex-wrap gap-4 pt-3">
-                <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md">
-                  <span className="relative flex h-3 w-3">
-                    <span className="c-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                    <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-400" />
-                  </span>
-                  <div>
-                    <p className="text-xl font-black leading-none">
-                      {careerData.openings.length}
-                    </p>
-                    <p className="text-[10px] uppercase tracking-wider text-white/70">
-                      Current Openings
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-md">
-                  <FileText className="h-5 w-5 text-[#F7E3A8]" />
-                  <div>
-                    <p className="text-xl font-black leading-none">
-                      {careerData.policies.length}
-                    </p>
-                    <p className="text-[10px] uppercase tracking-wider text-white/70">
-                      Policy Documents
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="c-fadeup lg:col-span-5" style={{ animationDelay: "0.2s" }}>
-              <div className="c-floaty relative">
-                <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#F7E3A8] via-[#C5A15B] to-[#A30D2D] opacity-70 blur-xl" />
-                <div className="relative overflow-hidden rounded-3xl border-2 border-[#E6C677]/60 shadow-2xl ring-4 ring-white/10">
-                  <Image
-                    src="/images/campus-hero.jpg"
-                    alt="Baderia Global Institute of Engineering and Management Campus"
-                    width={680}
-                    height={440}
-                    className="h-72 w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-96"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A050F]/90 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#F7E3A8]">
-                      Global Square, Patan Bypass, Jabalpur
-                    </span>
-                    <span className="rounded-full border border-white/25 bg-white/15 px-3 py-1 font-semibold backdrop-blur-md">
-                      AICTE • RGPV • RDVV
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* curved bottom edge */}
-        <svg
-          className="absolute bottom-[-1px] left-0 w-full text-[#FFFCF7]"
-          viewBox="0 0 1440 60"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path fill="currentColor" d="M0,60 L0,30 Q360,-10 720,25 T1440,20 L1440,60 Z" />
-        </svg>
-      </section>
+      <CompactPageHero
+        breadcrumbs={[
+          { label: "Admissions", href: "/admissions" },
+          { label: "Career" },
+        ]}
+        badge="Careers at Baderia Global"
+        title="Build Your Career With BGIEM Jabalpur"
+        subtitle="Join Baderia Global Institute of Engineering & Management — a NAAC B+ Accredited institution nurturing future engineers, technologists, and management leaders since 2002."
+        watermark="CAREERS"
+        pillText="Hiring Active"
+        cardEyebrow="HR & Recruitment"
+        cardTitle="Institutional Opportunities"
+        iconName="Briefcase"
+        highlights={[
+          { value: String(careerData.openings.length), label: "Openings" },
+          { value: String(careerData.policies.length), label: "Policy PDF" },
+          { value: "Jabalpur", label: "Campus" },
+        ]}
+        bottomEdgeColor="text-[#FFFCF7]"
+      />
 
       {/* ================= CURRENT OPENINGS ================= */}
       <section

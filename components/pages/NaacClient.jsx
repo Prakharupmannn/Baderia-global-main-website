@@ -13,6 +13,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { naacData } from "@/lib/data/extraPagesData";
+import CompactPageHero from "@/components/common/CompactPageHero";
 
 /* ---------- Scroll reveal ---------- */
 function Reveal({ children, delay = 0, className = "" }) {
@@ -108,6 +109,27 @@ export default function NaacClient() {
 
   return (
     <div className="overflow-x-hidden bg-[#FFFCF7] text-[#242126]">
+      <CompactPageHero
+        breadcrumbs={[
+          { label: "Admissions", href: "/admissions" },
+          { label: "NAAC Accredited" },
+        ]}
+        badge="Quality Assurance"
+        title="NAAC Accredited"
+        subtitle="Baderia Global Institute of Engineering & Management is accredited by NAAC with B+ Grade (CGPA 2.61 on 4-point scale), valid up to August 07, 2030."
+        watermark="NAAC B+"
+        pillText="Active Cycle 1"
+        cardEyebrow="UGC-NAAC Credential"
+        cardTitle="Institutional Accreditation"
+        iconName="Award"
+        highlights={[
+          { value: cert.grade, label: "NAAC Grade" },
+          { value: cert.cgpa, label: "CGPA Score" },
+          { value: String(totalMetrics), label: "SSR Metrics" },
+        ]}
+        bottomEdgeColor="text-[#07162a]"
+      />
+
       <style>{`
         @keyframes spinSlow { to { transform: rotate(360deg) } }
         @keyframes spinRev { to { transform: rotate(-360deg) } }

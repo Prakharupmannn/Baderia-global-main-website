@@ -1,4 +1,3 @@
-import PageHeader from "@/components/common/PageHeader";
 import NaacClient from "@/components/pages/NaacClient";
 
 export const metadata = {
@@ -8,19 +7,6 @@ export const metadata = {
 };
 
 export default function NaacPage() {
-  return (
-    <>
-      <PageHeader
-        badge="Quality Assurance"
-        title="NAAC Accredited"
-        subtitle="Baderia Global Institute of Engineering & Management is accredited by NAAC with B+ Grade (CGPA 2.61 on 4-point scale), valid up to August 07, 2030."
-        breadcrumbs={[
-          { label: "Admissions", href: "/admissions" },
-          { label: "NAAC Accredited" },
-        ]}
-      />
-      <NaacClient />
-    </>
-  );
+  return <NaacClient />;
 }
 
