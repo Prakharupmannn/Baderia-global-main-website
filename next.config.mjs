@@ -7,6 +7,7 @@ const nextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 85],
   },
 
   allowedDevOrigins: ["192.168.2.9"],

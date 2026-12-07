@@ -260,7 +260,7 @@ export default function HeroSection() {
     >
       {/* CINEMATIC BACKGROUND: PHOTO & VIDEO */}
       <h1 className="sr-only">
-        Baderia Global Institute of Engineering and Management (BGIEM), Jabalpur — Engineering &amp; Management College
+        Baderia Global Institute of Engineering and Management, Jabalpur
       </h1>
 
       <div className="absolute inset-0 -z-20 overflow-hidden select-none">
