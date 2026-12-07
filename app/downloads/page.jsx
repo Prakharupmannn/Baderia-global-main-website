@@ -364,7 +364,7 @@ export default function DownloadsPage() {
 
                     <a
                       href={item.link}
-                      download
+                      download={item.link.split("/").pop()}
                       className="inline-flex items-center gap-1.5 text-xs font-extrabold text-white bg-gradient-to-r from-[#A30D2D] to-[#720D27] hover:from-[#8C0B26] hover:to-[#59071A] px-4 py-2 rounded-xl border border-[#C5A15B]/40 shadow-sm hover:shadow-md transition-all duration-300"
                     >
                       <Download className="w-3.5 h-3.5 text-[#F8D990]" />

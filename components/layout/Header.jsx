@@ -14,6 +14,7 @@ import {
   Landmark,
   Images,
   ShieldCheck,
+  LogIn,
 } from "lucide-react";
 
 import { navigationData } from "@/lib/data/navigationData";
@@ -339,6 +340,8 @@ export default function Header() {
             <div className="bgi-spacer" />
 
             <div className="bgi-actions">
+              {/* LOGIN BUTTON */}
+
               <Link href="/admissions" className="bgi-admission-btn">
                 <GraduationCap size={17} className="animate-bounce" />
                 Admission Open 2026
@@ -347,6 +350,11 @@ export default function Header() {
               <Link href="/admissions/apply" className="bgi-apply-btn">
                 Apply Online
                 <ArrowRight size={15} />
+              </Link>
+
+              <Link href="/login" className="bgi-login-btn">
+                <LogIn size={17} />
+                
               </Link>
             </div>
           </div>

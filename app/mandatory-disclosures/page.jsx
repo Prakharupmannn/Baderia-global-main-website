@@ -399,6 +399,7 @@ export default function MandatoryDisclosuresPage() {
 
                   <a
                     href={doc.link}
+                    download={doc.link ? doc.link.split("/").pop() : undefined}
                     className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FBF3E2] to-[#F2E3BE] text-[#8C6A22] ring-1 ring-[#C5A15B]/40 transition-all duration-300 hover:from-[#A30D2D] hover:to-[#5E0A1F] hover:text-white hover:ring-transparent"
                     aria-label={`Download ${doc.title}`}
                   >

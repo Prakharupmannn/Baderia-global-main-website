@@ -19,6 +19,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
+import Image from "next/image";
 
 export const metadata = {
   title: "Department of Computer Science & Engineering | BGIEM Jabalpur",
@@ -373,8 +374,15 @@ export default function ComputerScienceDeptPage() {
                   <div className="flex items-center gap-4">
                     <div className="relative shrink-0">
                       <span className="absolute -inset-1.5 rounded-[22px] bg-gradient-to-br from-[#C5A15B] to-[#A30D2D] opacity-70 blur-[2px]" />
-                      <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#A30D2D] to-[#720D27] text-white flex items-center justify-center font-bold font-serif text-xl shadow-lg ring-2 ring-white">
-                        SS
+
+                      <div className="relative w-20 h-20 rounded-2xl overflow-hidden shadow-lg ring-2 ring-white">
+                        <Image
+                          src={dept.hod.image}
+                          alt={dept.hod.name}
+                          fill
+                          sizes="80px"
+                          className="object-cover object-top"
+                        />
                       </div>
                     </div>
                     <div>

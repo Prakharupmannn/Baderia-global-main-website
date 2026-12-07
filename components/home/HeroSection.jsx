@@ -373,7 +373,9 @@ export default function HeroSection() {
           {/* RIGHT SECTION: PERFORMANCE CARD */}
 
           <aside className="lg:col-span-5 xl:col-span-5">
-            <div className="relative aspect-[720/671] w-full overflow-hidden rounded-2xl border border-white/25 bg-black/45 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-md">
+            
+<div className="relative origin-top-right scale-[0.92] aspect-[720/671] w-full overflow-hidden rounded-2xl border border-white/25 bg-black/45 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-md">
+
               {showPlacementSlide ? (
                 <div
                   key="placement-slide"
