@@ -19,12 +19,9 @@ import Reveal from "@/components/about/Reveal";
 import JourneyTabs from "@/components/about/JourneyTabs";
 import StorySection from "@/components/about/StorySection";
 import StorySectionV2 from "@/components/about/StorySectionV2"
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "About Us | Institutional Overview & History",
-  description:
-    "Learn about the history, vision, and academic legacy of Baderia Global Institute of Engineering & Management, Jabalpur (GNCSGI).",
-};
+export const metadata = getPageSeo("/about");
 
 /* ------------------------------------------------------------------ */
 /* MEDIA                                                               */

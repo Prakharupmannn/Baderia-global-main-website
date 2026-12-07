@@ -5,11 +5,10 @@ import {
   GraduationCap, Award, CheckCircle2, Compass 
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
+import JsonLd from "@/components/seo/JsonLd";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Admission FAQs | Common Questions Answered",
-  description: "Frequently asked questions regarding DTE online counseling, eligibility, cutoff ranks, college bus routes, hostel, and placements at Baderia Global."
-};
+export const metadata = getPageSeo("/admissions/faqs");
 
 /* Decorative patterns (pure CSS matching your design system) */
 const gridPattern = {
@@ -78,8 +77,22 @@ export default function AdmissionFaqsPage() {
     { label: "GPS Buses", value: "30+ Routes" }
   ];
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={faqSchema} />
       {/* Hero animations (respect reduced motion) */}
       <style>{`
         @keyframes heroFloat {

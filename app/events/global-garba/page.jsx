@@ -16,12 +16,9 @@ import {
   Star,
 } from "lucide-react";
 import { eventsData } from "@/lib/data/eventsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Grand Global Garba Utsav | Central India's Largest Cultural Fest",
-  description:
-    "The official signature cultural event of Baderia Global Group in Jabalpur. Over 10,000 participants, celebrity guests, traditional Dandiya, and awards.",
-};
+export const metadata = getPageSeo("/events/global-garba");
 
 const hexClip = "polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)";
 

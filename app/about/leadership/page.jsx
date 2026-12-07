@@ -17,12 +17,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Leadership & Messages | Chairman & Director",
-  description:
-    "Read visionary addresses from Chairman Mr. Saurabh Baderia and Director Dr. Rajiv Khatri of Baderia Global Engineering College, Jabalpur.",
-};
+export const metadata = getPageSeo("/about/leadership");
 
 /* ───────── Helpers ───────── */
 
@@ -59,7 +56,7 @@ function Eyebrow({ children, icon: Icon, light = false }) {
 
 
 
-function Portrait({ initials, photo, size = "lg", tone = "maroon" }) {
+function Portrait({ initials, photo, altText, size = "lg", tone = "maroon" }) {
   const dim = size === "lg" ? "h-56 w-56" : "h-40 w-40";
   const inner = size === "lg" ? "h-44 w-44 text-6xl" : "h-32 w-32 text-4xl";
   const crescent = size === "lg" ? "h-44 w-44" : "h-32 w-32";
@@ -91,7 +88,10 @@ function Portrait({ initials, photo, size = "lg", tone = "maroon" }) {
           {photo ? (
             <img
               src={photo}
-              alt={initials}
+              alt={altText || initials}
+              width={size === "lg" ? 176 : 128}
+              height={size === "lg" ? 176 : 128}
+              loading="lazy"
               className="h-full w-full rounded-full object-cover object-top"
             />
           ) : (
@@ -347,11 +347,12 @@ export default function LeadershipPage() {
                     <Portrait
   initials="SB"
   photo="/images/about/SB.jpg"
+  altText={`${chairman.name}, ${chairman.title}`}
 />
                     <div>
-                      <h3 className="font-serif text-2xl font-bold text-[#0F2C4C]">
+                      <h2 className="font-serif text-2xl font-bold text-[#0F2C4C]">
                         {chairman.name}
-                      </h3>
+                      </h2>
                       <span className="mt-1 block text-xs font-bold uppercase tracking-wider text-[#A30D2D]">
                         {chairman.title}
                       </span>
@@ -373,9 +374,9 @@ export default function LeadershipPage() {
                       Message from the Chairman
                     </div>
 
-                    <h4 className="font-serif text-2xl font-black leading-snug text-[#12395B] sm:text-3xl">
+                    <h3 className="font-serif text-2xl font-black leading-snug text-[#12395B] sm:text-3xl">
                       &ldquo;Nurturing Minds to Engineer Solutions for Tomorrow&apos;s World&rdquo;
-                    </h4>
+                    </h3>
                     <div className="flex items-center gap-3">
                       <span className="h-px w-20 bg-gradient-to-r from-[#C5A15B] to-transparent" />
                       <Sparkles className="h-4 w-4 text-[#C5A15B]" />
@@ -418,9 +419,9 @@ export default function LeadershipPage() {
                       Address from the Principal &amp; Director
                     </div>
 
-                    <h4 className="font-serif text-2xl font-black leading-snug text-[#12395B] sm:text-3xl">
+                    <h3 className="font-serif text-2xl font-black leading-snug text-[#12395B] sm:text-3xl">
                       &ldquo;A Benchmark of Rigorous Learning &amp; Premier Career Placements&rdquo;
-                    </h4>
+                    </h3>
                     <div className="flex items-center gap-3">
                       <span className="h-px w-20 bg-gradient-to-r from-[#C5A15B] to-transparent" />
                       <Sparkles className="h-4 w-4 text-[#C5A15B]" />
@@ -454,12 +455,13 @@ export default function LeadershipPage() {
                     <Portrait
   initials="RK"
   photo="/images/director-sir.webp"
+  altText={`${director.name}, ${director.title}`}
   tone="reverse"
 />
                     <div>
-                      <h3 className="font-serif text-2xl font-bold text-[#0F2C4C]">
+                      <h2 className="font-serif text-2xl font-bold text-[#0F2C4C]">
                         {director.name}
-                      </h3>
+                      </h2>
                       <span className="mt-1 block text-xs font-bold uppercase tracking-wider text-[#A30D2D]">
                         {director.title}
                       </span>
@@ -502,7 +504,10 @@ export default function LeadershipPage() {
                     <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-[#E6C677] shadow-2xl shadow-black/40 ring-4 ring-white/10">
   <img
     src="/images/about/dubeyji.jpg"
-    alt={founderDirector.name}
+    alt={`${founderDirector.name}, ${founderDirector.title}`}
+    width={96}
+    height={96}
+    loading="lazy"
     className="h-full w-full rounded-full object-cover object-top"
   />
 </div>
@@ -514,9 +519,9 @@ export default function LeadershipPage() {
                     <Sparkles className="h-3 w-3" />
                     In Reverent Memory
                   </span>
-                  <h3 className="font-serif text-3xl font-black text-white sm:text-4xl">
+                  <h2 className="font-serif text-3xl font-black text-white sm:text-4xl">
                     {founderDirector.name}
-                  </h3>
+                  </h2>
                   <p className="text-sm font-semibold text-[#DFC285]">
                     {founderDirector.title}
                   </p>

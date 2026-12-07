@@ -1,7 +1,12 @@
 export const metadata = {
-  title: "Administrator Login | Baderia Global Engineering College",
+  title: "Administrator Login",
   description:
-    "Secure university administration portal login for Baderia Global Institute of Engineering and Management (BGIEM), Jabalpur.",
+    "Secure administration portal login for Baderia Global Institute of Engineering and Management (BGIEM), Jabalpur.",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+  },
 };
 
 export default function LoginLayout({ children }) {

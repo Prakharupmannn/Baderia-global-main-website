@@ -13,12 +13,9 @@ import {
   Star,
 } from "lucide-react";
 import { eventsData } from "@/lib/data/eventsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Events & Campus Life | Cultural, Technical & Sports Fests",
-  description:
-    "Explore the vibrant cultural calendar, Grand Global Garba, Umang annual fest, Technova hackathons, and sports meets at Baderia Global Engineering College.",
-};
+export const metadata = getPageSeo("/events");
 
 const hexClip = "polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)";
 

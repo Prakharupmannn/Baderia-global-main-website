@@ -13,12 +13,9 @@ import {
   Award,
 } from "lucide-react";
 import { mandatoryData } from "@/lib/data/mandatoryData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Mandatory Disclosures | AICTE EOA & Statutory Compliances",
-  description:
-    "Official mandatory disclosure statement of Baderia Global Institute of Engineering & Management as per AICTE norms.",
-};
+export const metadata = getPageSeo("/mandatory-disclosures");
 
 export default function MandatoryDisclosuresPage() {
   const details = mandatoryData.institutionDetails;

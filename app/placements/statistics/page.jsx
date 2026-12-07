@@ -11,12 +11,9 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { placementsData } from "@/lib/data/placementsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Placement Statistics & Records | ₹46.71 LPA Highest Package",
-  description:
-    "Verified placement statistics, average compensation trends, package distribution bands, and recruiter participation data at Baderia Global.",
-};
+export const metadata = getPageSeo("/placements/statistics");
 
 function MarqueeRow({ items, reverse = false, duration = 40 }) {
   return (
@@ -450,9 +447,9 @@ export default function PlacementStatisticsPage() {
                   <Award className="h-7 w-7" />
                 </div>
                 <div className="space-y-2 text-center md:text-left">
-                  <h4 className="font-serif text-xl font-bold text-white sm:text-2xl">
+                  <h3 className="font-serif text-xl font-bold text-white sm:text-2xl">
                     Ready to explore our corporate recruitment network?
-                  </h4>
+                  </h3>
                   <p className="max-w-xl text-sm leading-relaxed text-white/75">
                     Discover the 250+ multinational technology corporations,
                     analytics leaders, and core enterprises hiring from Baderia Global.

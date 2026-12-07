@@ -21,12 +21,9 @@ import {
   Layers,
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Department of Civil Engineering | BGIEM Jabalpur",
-  description:
-    "B.Tech, M.Tech Structural Engineering, and Polytechnic Diploma in Civil Engineering. Material testing, surveying Total Stations, and construction consultancy.",
-};
+export const metadata = getPageSeo("/departments/civil-engineering");
 
 /* Decorative patterns (pure CSS) */
 const gridPattern = {
@@ -526,7 +523,10 @@ export default function CivilEngineeringDeptPage() {
                           {f.image ? (
                             <img
                               src={f.image}
-                              alt={f.name}
+                              alt={`${f.name}, ${f.role}`}
+                              width={320}
+                              height={320}
+                              loading="lazy"
                               className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
                           ) : (

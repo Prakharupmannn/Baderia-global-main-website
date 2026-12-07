@@ -5,11 +5,9 @@ import {
   GraduationCap, Briefcase, Terminal
 } from "lucide-react";
 import { programsData } from "@/lib/data/programsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "B.Tech CSE in Artificial Intelligence & Machine Learning (AI & ML)",
-  description: "Advanced B.Tech program in AI & ML at Baderia Global Engineering College. GPU clusters, neural networks, computer vision, and top placements."
-};
+export const metadata = getPageSeo("/departments/aiml");
 
 /* Decorative patterns (pure CSS) */
 const gridPattern = {

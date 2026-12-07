@@ -13,12 +13,9 @@ import {
   Users,
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Faculty Directory | Academic Professors & Researchers",
-  description:
-    "Distinguished academic faculty, professors, and department heads across engineering and management at Baderia Global Engineering College, Jabalpur.",
-};
+export const metadata = getPageSeo("/faculty");
 
 /* ---------- decorative helpers ---------- */
 function Mandala({ className = "", style }) {

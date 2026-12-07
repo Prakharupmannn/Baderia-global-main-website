@@ -12,16 +12,66 @@ import StudentAchievementsSection from "@/components/home/StudentAchievementsSec
 import NewsNoticesSection from "@/components/home/NewsNoticesSection";
 import AdmissionCtaSection from "@/components/home/AdmissionCtaSection";
 import ContactMapSection from "@/components/home/ContactMapSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
+import { INSTITUTION_NAME, SITE_NAME, SITE_URL } from "@/lib/seo/siteConfig";
+import { collegeData } from "@/lib/data/collegeData";
 
-export const metadata = {
-  title: "Baderia Global Engineering College | Premier University in Jabalpur",
+export const metadata = getPageSeo("/");
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": ["CollegeOrUniversity", "EducationalOrganization"],
+  name: INSTITUTION_NAME,
+  alternateName: ["Global Engineering College", "BGIEM", "GEC Jabalpur"],
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/logo1.png`,
+  image: `${SITE_URL}/images/about/building(1).webp`,
   description:
-    "Official website of Baderia Global Institute of Engineering and Management (Global Engineering College), Jabalpur. Approved by AICTE & Affiliated to RGPV & RDVV. Admissions 2026-27 Open."
+    "AICTE-approved and RGPV/RDVV-affiliated Engineering & Management institute in Jabalpur offering B.Tech, M.Tech, MBA, and Polytechnic Diploma programs.",
+  foundingDate: String(collegeData.established),
+  telephone: collegeData.contact.phones[0],
+  email: collegeData.contact.emails.admissions,
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "09:00",
+      closes: "17:00",
+    },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: collegeData.contact.address.campus,
+    addressLocality: collegeData.contact.address.city,
+    addressRegion: collegeData.contact.address.state,
+    postalCode: collegeData.contact.address.pincode,
+    addressCountry: "IN",
+  },
+  sameAs: Object.values(collegeData.contact.socialLinks),
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: "BGIEM Jabalpur",
+  url: SITE_URL,
+  inLanguage: "en-IN",
 };
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={websiteSchema} />
       {/* Section 3: Hero section */}
       <HeroSection />
 

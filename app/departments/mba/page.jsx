@@ -21,12 +21,9 @@ import {
   Globe,
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Department of Management Studies (MBA) | RDVV Affiliated",
-  description:
-    "Master of Business Administration (MBA Dual Specialization: Marketing, Finance, HR) at Baderia Global Engineering College, Jabalpur.",
-};
+export const metadata = getPageSeo("/departments/mba");
 
 /* Decorative patterns (pure CSS) */
 const executiveGridPattern = {
@@ -573,7 +570,10 @@ export default function MbaDeptPage() {
                           {f.image ? (
                             <img
                               src={f.image}
-                              alt={f.name}
+                              alt={`${f.name}, ${f.role}`}
+                              width={320}
+                              height={320}
+                              loading="lazy"
                               className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
                           ) : (

@@ -22,13 +22,9 @@ import {
   ClipboardPlus,
 } from "lucide-react";
 import { programsData } from "@/lib/data/programsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title:
-    "MBA in Hospital Administration & Health Care Management | RDVV Jabalpur",
-  description:
-    "Specialized 2-year MBA in Hospital Administration at Baderia Global. NABH compliance, clinical operations, hospital postings, and medical tourism careers.",
-};
+export const metadata = getPageSeo("/departments/mba-hospital-admin");
 
 /* Decorative patterns (pure CSS) */
 const clinicalGridPattern = {

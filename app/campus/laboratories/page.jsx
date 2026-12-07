@@ -13,12 +13,9 @@ import {
   FlaskConical,
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "High-Tech Laboratories & Workshops | Engineering Facilities",
-  description:
-    "Comprehensive showcase of 40+ engineering laboratories, central workshops, AI computing centers, and testing labs at Baderia Global.",
-};
+export const metadata = getPageSeo("/campus/laboratories");
 
 export default function LaboratoriesPage() {
   const totalLabs = departmentsData.reduce(

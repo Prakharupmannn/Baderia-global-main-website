@@ -2,6 +2,16 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Home, GraduationCap, Phone } from "lucide-react";
 
+export const metadata = {
+  title: "Page Not Found (404)",
+  description:
+    "The requested page could not be found on Baderia Global Institute of Engineering & Management website.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
 export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center py-20 px-4 bg-[#FAF8F8]">

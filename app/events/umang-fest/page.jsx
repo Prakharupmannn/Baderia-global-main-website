@@ -14,12 +14,9 @@ import {
   Star,
 } from "lucide-react";
 import { eventsData } from "@/lib/data/eventsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Umang Annual Youth & Cultural Fest | Music, Dance & Drama",
-  description:
-    "The inter-collegiate annual youth festival of Baderia Global Engineering College. Battle of bands, group dance, fashion runway, and celebrity star nights.",
-};
+export const metadata = getPageSeo("/events/umang-fest");
 
 const hexClip = "polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)";
 

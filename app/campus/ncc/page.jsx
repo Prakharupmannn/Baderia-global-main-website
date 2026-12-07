@@ -16,12 +16,9 @@ import {
   ArrowRight,
   Star,
 } from "lucide-react";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "NCC Unit (1 MP Armored Squadron) | Defense Training & Leadership",
-  description:
-    "Official National Cadet Corps (NCC) Senior Division & Senior Wing unit at Baderia Global Engineering College affiliated with 1 MP Armored Squadron Jabalpur.",
-};
+export const metadata = getPageSeo("/campus/ncc");
 
 export default function NccPage() {
   const heroPills = [
@@ -269,7 +266,10 @@ export default function NccPage() {
               <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-3xl border-2 border-[#C5A15B] bg-gray-200 shadow-lg ring-4 ring-[#C5A15B]/20 sm:h-44 sm:w-44">
                 <img
                   src={nccData.anoProfile.photo}
-                  alt={nccData.anoProfile.name}
+                  alt={`${nccData.anoProfile.name}, ${nccData.anoProfile.rank}`}
+                  width={176}
+                  height={176}
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -325,9 +325,9 @@ export default function NccPage() {
 
                   <div className="relative space-y-3">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-serif text-lg font-bold text-[#12395B] transition-colors group-hover:text-[#A30D2D]">
+                      <h3 className="font-serif text-lg font-bold text-[#12395B] transition-colors group-hover:text-[#A30D2D]">
                         {item.force}
-                      </h4>
+                      </h3>
                       <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FBF3E2] to-[#F2E3BE] text-[#8C6A22] ring-1 ring-[#C5A15B]/40">
                         <ShieldCheck className="h-4 w-4" />
                       </div>
@@ -506,6 +506,9 @@ export default function NccPage() {
                   <img
                     src={photo.src}
                     alt={photo.alt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5">

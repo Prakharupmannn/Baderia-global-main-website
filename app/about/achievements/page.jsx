@@ -14,12 +14,9 @@ import {
   TrendingUp,
   CalendarDays,
 } from "lucide-react";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Awards & Achievements | Institutional Milestones",
-  description:
-    "Recognitions, placement laurels, university ranks, and institutional achievements of Baderia Global Engineering College, Jabalpur.",
-};
+export const metadata = getPageSeo("/about/achievements");
 
 /* ───────── Helpers ───────── */
 

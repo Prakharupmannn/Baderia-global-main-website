@@ -5,11 +5,9 @@ import {
   BookOpen, Layers, BadgeCheck 
 } from "lucide-react";
 import { programsData } from "@/lib/data/programsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Eligibility Criteria | B.Tech, M.Tech, MBA & Diploma",
-  description: "Detailed qualification requirements, PCM percentage criteria, entrance exam cutoffs, and state reservations for all programs at Baderia Global."
-};
+export const metadata = getPageSeo("/admissions/eligibility");
 
 /* Decorative patterns (pure CSS matching your design system) */
 const gridPattern = {

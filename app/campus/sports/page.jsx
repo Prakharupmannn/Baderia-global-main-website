@@ -9,12 +9,9 @@ import {
   Home,
   ChevronRight,
 } from "lucide-react";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Sports Complex & Gymnasium | Athletics & Fitness",
-  description:
-    "Sports infrastructure at Baderia Global Engineering College. Full-size cricket turf, football ground, basketball court, indoor games, and modern gym.",
-};
+export const metadata = getPageSeo("/campus/sports");
 
 export default function SportsPage() {
   const sportsFacilities = [

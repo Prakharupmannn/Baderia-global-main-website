@@ -18,12 +18,9 @@ import {
   Scale,
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Approvals & Affiliations | AICTE, RGPV Bhopal, RDVV Jabalpur",
-  description:
-    "Official approvals and university affiliations of Baderia Global Institute of Engineering & Management, Jabalpur.",
-};
+export const metadata = getPageSeo("/about/affiliations");
 
 /* ───────── Data (unchanged text) ───────── */
 
@@ -531,9 +528,9 @@ export default function AffiliationsPage() {
               </div>
 
               <div className="flex-1 space-y-2 text-center lg:text-left">
-                <h4 className="font-serif text-xl font-bold text-white sm:text-2xl">
+                <h3 className="font-serif text-xl font-bold text-white sm:text-2xl">
                   Looking for Official Extension of Approval (EoA) Letters?
-                </h4>
+                </h3>
                 <p className="max-w-2xl text-sm leading-relaxed text-white/80">
                   Download certified PDF copies of recent AICTE approval orders and university affiliation certificates.
                 </p>

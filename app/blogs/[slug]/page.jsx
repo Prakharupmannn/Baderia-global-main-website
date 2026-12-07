@@ -4,6 +4,22 @@ import Image from "next/image";
 import PageHeader from "@/components/common/PageHeader";
 import { Calendar, User, ArrowLeft, ArrowRight } from "lucide-react";
 import { blogsData } from "@/lib/data/extraPagesData";
+import JsonLd from "@/components/seo/JsonLd";
+import { INSTITUTION_NAME, SITE_URL, createPageMetadata } from "@/lib/seo/siteConfig";
+
+function formatSeoTitle(title) {
+  if (title.length <= 51) return title;
+  const trimmed = title.slice(0, 49);
+  const lastSpace = trimmed.lastIndexOf(" ");
+  return (lastSpace > 30 ? trimmed.slice(0, lastSpace) : trimmed).trim();
+}
+
+function formatSeoDescription(excerpt) {
+  if (excerpt.length <= 160) return excerpt;
+  const trimmed = excerpt.slice(0, 157);
+  const lastSpace = trimmed.lastIndexOf(" ");
+  return `${(lastSpace > 120 ? trimmed.slice(0, lastSpace) : trimmed).trim()}...`;
+}
 
 export function generateStaticParams() {
   return blogsData.map((b) => ({ slug: b.slug }));
@@ -12,11 +28,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = blogsData.find((b) => b.slug === slug);
-  if (!post) return { title: "Blog Not Found" };
-  return {
-    title: `${post.title} | BGIEM Blogs`,
-    description: post.excerpt,
-  };
+  if (!post) {
+    return {
+      title: "Blog Article Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+  return createPageMetadata({
+    title: formatSeoTitle(post.title),
+    description: formatSeoDescription(post.excerpt),
+    path: `/blogs/${post.slug}`,
+    keywords: [post.category, "BGIEM Jabalpur", "BGIEM Blogs", post.author],
+    image: post.bannerImage || post.image,
+    type: "article",
+  });
 }
 
 export default async function BlogDetailPage({ params }) {
@@ -26,8 +51,44 @@ export default async function BlogDetailPage({ params }) {
 
   const related = blogsData.filter((b) => b.slug !== post.slug);
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: `${SITE_URL}${post.bannerImage || post.image}`,
+    author: {
+      "@type": "Organization",
+      name: post.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: INSTITUTION_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/logo1.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blogs/${post.slug}`,
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blogs", item: `${SITE_URL}/blogs` },
+      { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_URL}/blogs/${post.slug}` },
+    ],
+  };
+
   return (
     <div className="bg-[#FFFCF7] text-[#242126]">
+      <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <PageHeader
         badge={post.category}
         title={post.title}

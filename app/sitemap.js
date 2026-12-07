@@ -1,6 +1,9 @@
+import { SITE_URL } from "@/lib/seo/siteConfig";
+import { blogsData } from "@/lib/data/extraPagesData";
+
 export default function sitemap() {
-  const baseUrl = "https://www.globalengineeringcollege.com";
-  
+  const staticLastModified = "2026-12-07T00:00:00.000Z";
+
   const routes = [
     "",
     "/about",
@@ -49,13 +52,35 @@ export default function sitemap() {
     "/mandatory-disclosures",
     "/student-support/grievance",
     "/downloads",
-    "/contact"
+    "/contact",
+    "/career",
+    "/digital-payment",
+    "/tcs-invigilator",
+    "/student-achievements",
+    "/alumni",
+    "/blogs",
+    "/naac",
+    "/student-verification",
   ];
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString(),
+  const staticEntries = routes.map((route) => ({
+    url: `${SITE_URL}${route}`,
+    lastModified: staticLastModified,
     changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : route.startsWith("/admissions") || route.startsWith("/departments") ? 0.8 : 0.7
+    priority:
+      route === ""
+        ? 1.0
+        : route.startsWith("/admissions") || route.startsWith("/departments")
+        ? 0.85
+        : 0.75,
   }));
+
+  const blogEntries = blogsData.map((post) => ({
+    url: `${SITE_URL}/blogs/${post.slug}`,
+    lastModified: staticLastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...blogEntries];
 }

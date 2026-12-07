@@ -180,9 +180,9 @@ export default function Header() {
                     key={`${category.heading || "cat"}-${catIndex}`}
                     className="bgi-mega-category"
                   >
-                    <h4 className="bgi-mega-heading">
+                    <div className="bgi-mega-heading">
                       <span>{category.heading}</span>
-                    </h4>
+                    </div>
                     <div className="bgi-mega-list">
                       {category.items.map((sub, subIndex) => (
                         <Link
@@ -352,9 +352,13 @@ export default function Header() {
                 <ArrowRight size={15} />
               </Link>
 
-              <Link href="/login" className="bgi-login-btn">
+              <Link
+                href="/login"
+                className="bgi-login-btn"
+                aria-label="Administrator Login"
+                title="Administrator Login"
+              >
                 <LogIn size={17} />
-                
               </Link>
             </div>
           </div>

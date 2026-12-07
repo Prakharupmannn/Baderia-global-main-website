@@ -15,12 +15,9 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { digitalPaymentData } from "@/lib/data/extraPagesData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Digital Payment Mandate & Online Fee Instructions",
-  description:
-    "Official Registrar notice and approved online/digital fee payment channels (Google Pay, PhonePe, Cards, Net Banking, My Global App) at BGIEM Jabalpur.",
-};
+export const metadata = getPageSeo("/digital-payment");
 
 const MODE_ICONS = {
   gpay: Smartphone,

@@ -20,12 +20,9 @@ import {
   Network,
 } from "lucide-react";
 import { programsData } from "@/lib/data/programsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "B.Tech CSE in IoT & Cyber Security including Blockchain",
-  description:
-    "Specialized B.Tech program in IoT, Cyber Security & Blockchain at Baderia Global Engineering College. Ethical hacking labs, sensor networks, and certifications.",
-};
+export const metadata = getPageSeo("/departments/cyber-security");
 
 /* Decorative patterns (pure CSS) */
 const hexGridPattern = {

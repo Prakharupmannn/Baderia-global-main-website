@@ -15,12 +15,9 @@ import {
   Home,
 } from "lucide-react";
 import { placementsData } from "@/lib/data/placementsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Training & Placement Cell | Corporate Resource Centre",
-  description:
-    "Official placement portal of Baderia Global Engineering College. Highest package ₹46.71 LPA, 1200+ offers, 250+ top corporate recruiters.",
-};
+export const metadata = getPageSeo("/placements");
 
 const highlightIcons = [Trophy, TrendingUp, Building2, Users];
 

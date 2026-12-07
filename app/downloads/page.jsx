@@ -15,12 +15,9 @@ import {
   Landmark,
 } from "lucide-react";
 import { mandatoryData } from "@/lib/data/mandatoryData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Downloads & Documents | Syllabi, Brochures & Calendars",
-  description:
-    "Download academic calendars, university syllabi, AICTE approvals, bus route PDF schedules, and admission brochures from Baderia Global.",
-};
+export const metadata = getPageSeo("/downloads");
 
 /* Decorative patterns (pure CSS) */
 const archiveGridPattern = {

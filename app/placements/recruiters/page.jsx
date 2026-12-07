@@ -12,12 +12,9 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { placementsData } from "@/lib/data/placementsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Top Corporate Recruiters | 250+ Partner MNCs",
-  description:
-    "Directory of 250+ top recruiting companies visiting Baderia Global Engineering College, including TCS, Infosys, Cisco, Commvault, Gitpod, and Hexaware.",
-};
+export const metadata = getPageSeo("/placements/recruiters");
 
 function MarqueeRow({ items, reverse = false, duration = 40 }) {
   return (

@@ -20,12 +20,9 @@ import {
   Server,
 } from "lucide-react";
 import { programsData } from "@/lib/data/programsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "B.Tech CSE in Data Science | Big Data & Analytics",
-  description:
-    "Specialized B.Tech program in Data Science at Baderia Global Engineering College. Apache Spark clusters, machine learning, Python, PowerBI, and data pipelines.",
-};
+export const metadata = getPageSeo("/departments/data-science");
 
 /* Decorative patterns (pure CSS) */
 const dataGridPattern = {

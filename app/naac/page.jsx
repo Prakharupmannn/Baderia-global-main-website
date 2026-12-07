@@ -1,10 +1,7 @@
 import NaacClient from "@/components/pages/NaacClient";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "NAAC Accredited (B+ Grade, CGPA 2.61) | BGIEM Jabalpur",
-  description:
-    "Official NAAC Accreditation Certificate (B+ Grade, CGPA 2.61, valid until August 07, 2030), Self Study Report (SSR), DVV clarifications, and Criteria I-VII documents for BGIEM.",
-};
+export const metadata = getPageSeo("/naac");
 
 export default function NaacPage() {
   return <NaacClient />;

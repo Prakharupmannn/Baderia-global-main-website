@@ -22,12 +22,9 @@ import {
   Antenna,
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Department of Electronics & Communication (ECE) | BGIEM Jabalpur",
-  description:
-    "B.Tech and M.Tech in Embedded Systems. VLSI design, FPGA workstations, optical communication, and semiconductor laboratory facilities.",
-};
+export const metadata = getPageSeo("/departments/electronics-communication");
 
 /* Decorative patterns (pure CSS) */
 const circuitGridPattern = {
@@ -573,7 +570,10 @@ export default function EceDeptPage() {
                           {f.image ? (
                             <img
                               src={f.image}
-                              alt={f.name}
+                              alt={`${f.name}, ${f.role}`}
+                              width={320}
+                              height={320}
+                              loading="lazy"
                               className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
                           ) : (

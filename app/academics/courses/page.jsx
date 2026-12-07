@@ -247,9 +247,9 @@ export default function CoursesCatalogPage() {
                         <Sparkles className="w-3 h-3 text-[#C5A15B]" />
                         {course.level}
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#242126] font-serif group-hover:text-[#A30D2D] transition-colors">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#242126] font-serif group-hover:text-[#A30D2D] transition-colors">
                         {course.name}
-                      </h3>
+                      </h2>
                       <span className="text-xs text-gray-500 font-medium flex items-center gap-1.5 mt-1">
                         <Landmark className="w-3.5 h-3.5 text-[#C5A15B]" />
                         Department: {course.department}

@@ -21,12 +21,9 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { programsData } from "@/lib/data/programsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Polytechnic Diploma in Engineering | RGPV Bhopal",
-  description:
-    "3-year Polytechnic Diploma in Computer Science, Mechanical, and Civil Engineering after Class 10th. Hands-on workshop training and direct lateral entry to B.Tech.",
-};
+export const metadata = getPageSeo("/departments/polytechnic");
 
 /* Decorative patterns (pure CSS) */
 const workshopGridPattern = {

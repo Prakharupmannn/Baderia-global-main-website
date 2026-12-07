@@ -1,33 +1,73 @@
 import "./globals.css";
 import PublicShell from "@/components/admin/PublicShell";
+import {
+  DEFAULT_OG_IMAGE,
+  INSTITUTION_NAME,
+  SHORT_BRAND,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo/siteConfig";
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Baderia Global Engineering College | Jabalpur (M.P.)",
-    template: "%s | Baderia Global Engineering College"
+    default: `${SITE_NAME}, Jabalpur | ${SHORT_BRAND}`,
+    template: `%s | ${SHORT_BRAND}`,
   },
   description:
-    "Baderia Global Institute of Engineering and Management (Global Engineering College), Jabalpur. Approved by AICTE, New Delhi & Affiliated to RGPV Bhopal and RDVV Jabalpur. Explore B.Tech, M.Tech, MBA, Polytechnic, placements, and admissions.",
+    "Baderia Global Institute of Engineering & Management, Jabalpur. AICTE approved & RGPV/RDVV affiliated for B.Tech, M.Tech, MBA & Polytechnic admissions.",
   keywords: [
     "Global Engineering College Jabalpur",
-    "Baderia Global",
-    "BGIEM",
+    "Baderia Global Institute of Engineering and Management",
+    "BGIEM Jabalpur",
     "Engineering Colleges in Jabalpur",
-    "Best B.Tech College in MP",
+    "Best B.Tech College in Madhya Pradesh",
     "RGPV Affiliated College Jabalpur",
-    "MBA in Jabalpur",
-    "Global Garba Jabalpur"
+    "MBA College in Jabalpur",
+    "Polytechnic Diploma Jabalpur",
   ],
-  authors: [{ name: "Baderia Global Institute of Engineering and Management" }],
+  authors: [{ name: INSTITUTION_NAME }],
+  creator: INSTITUTION_NAME,
+  publisher: INSTITUTION_NAME,
+  category: "education",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Baderia Global Engineering College, Jabalpur",
+    title: `${SITE_NAME}, Jabalpur | ${SHORT_BRAND}`,
     description:
-      "Premier Engineering & Management Institution in central India with ₹46.71 LPA highest package, 1,200+ offers, and 45-acre Wi-Fi campus.",
-    url: "https://www.globalengineeringcollege.com",
-    siteName: "Baderia Global Engineering College",
+      "Premier AICTE approved Engineering & Management Institute in Jabalpur offering B.Tech, M.Tech, MBA & Polytechnic with top MNC placements.",
+    url: "/",
+    siteName: SITE_NAME,
     locale: "en_IN",
-    type: "website"
-  }
+    type: "website",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: `${INSTITUTION_NAME} Campus, Jabalpur`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME}, Jabalpur | ${SHORT_BRAND}`,
+    description:
+      "AICTE approved & RGPV/RDVV affiliated Engineering & Management college in Jabalpur with ₹46.71 LPA highest CTC and 1,200+ offers.",
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default function RootLayout({ children }) {

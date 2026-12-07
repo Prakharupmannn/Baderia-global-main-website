@@ -20,12 +20,9 @@ import {
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
 import Image from "next/image";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Department of Computer Science & Engineering | BGIEM Jabalpur",
-  description:
-    "B.Tech, M.Tech, and Diploma programs in CSE. High-performance GPU labs, AI research, cloud computing, and top placements at Gitpod, TCS, Infosys, Cisco.",
-};
+export const metadata = getPageSeo("/departments/computer-science");
 
 /* Decorative patterns (pure CSS) */
 const gridPattern = {
@@ -524,7 +521,10 @@ export default function ComputerScienceDeptPage() {
                           {f.image ? (
                             <img
                               src={f.image}
-                              alt={f.name}
+                              alt={`${f.name}, ${f.role}`}
+                              width={320}
+                              height={320}
+                              loading="lazy"
                               className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
                           ) : (

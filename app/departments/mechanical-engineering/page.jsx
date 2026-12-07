@@ -22,12 +22,9 @@ import {
   Cpu,
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Department of Mechanical Engineering | BGIEM Jabalpur",
-  description:
-    "B.Tech and Polytechnic Diploma in Mechanical Engineering. Central workshop, CNC machining, thermal engines, CAD/CAM simulation, and BAJA SAE.",
-};
+export const metadata = getPageSeo("/departments/mechanical-engineering");
 
 /* Decorative patterns (pure CSS) */
 const blueprintGridPattern = {
@@ -579,7 +576,10 @@ export default function MechanicalEngineeringDeptPage() {
                           {f.image ? (
                             <img
                               src={f.image}
-                              alt={f.name}
+                              alt={`${f.name}, ${f.role}`}
+                              width={320}
+                              height={320}
+                              loading="lazy"
                               className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
                           ) : (

@@ -5,11 +5,9 @@ import {
   Home, ChevronRight, Building2, GraduationCap, Users, BadgeCheck, Landmark
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Admission Procedure 2026-27 | DTE MP Counseling & CLC",
-  description: "Complete guide to the admission procedure at Baderia Global Engineering College Jabalpur for B.Tech, M.Tech, MBA, and Polytechnic courses."
-};
+export const metadata = getPageSeo("/admissions");
 
 /* Decorative patterns (pure CSS) */
 const gridPattern = {
@@ -268,9 +266,9 @@ export default function AdmissionsPage() {
                 <Sparkles className="w-3 h-3" />
                 Free Candidate Facilitation Desk
               </span>
-              <h3 className="text-xl sm:text-3xl font-black text-white font-serif leading-tight">
+              <h2 className="text-xl sm:text-3xl font-black text-white font-serif leading-tight">
                 Need Help with DTE MP Online Registration &amp; Choice Filling?
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-white/80 leading-[1.8] max-w-2xl">
                 Visit the authorized Campus Admission Cell at Patan Bypass, Jabalpur. Our counseling experts will assist you with free online registration, preference choice-filling, and document verification.
               </p>

@@ -20,12 +20,9 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { collegeData } from "@/lib/data/collegeData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Governing Body & Trust | GNCSGI Jabalpur",
-  description:
-    "Governing Council and Board of Management of Global Nature Care Sangathan's Group of Institutions, Jabalpur.",
-};
+export const metadata = getPageSeo("/about/governing-body");
 
 /* ───────── Helpers ───────── */
 

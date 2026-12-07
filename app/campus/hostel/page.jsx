@@ -13,12 +13,9 @@ import {
   Utensils,
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Hostel & Living Assistance | Student Accommodation in Jabalpur",
-  description:
-    "Safe, verified student hostel and PG accommodation arrangements for outstation boys and girls studying at Baderia Global Engineering College.",
-};
+export const metadata = getPageSeo("/campus/hostel");
 
 export default function HostelPage() {
   const highlights = [

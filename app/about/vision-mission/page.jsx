@@ -15,12 +15,9 @@ import {
   Award,
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Vision & Mission | Baderia Global Engineering College",
-  description:
-    "Explore the institutional vision, mission, core values, and educational philosophy of Baderia Global Institute of Engineering & Management, Jabalpur.",
-};
+export const metadata = getPageSeo("/about/vision-mission");
 
 /* ───────── Decorative building blocks ───────── */
 
@@ -542,6 +539,9 @@ export default function VisionMissionPage() {
                       <img
                         src={photo.src}
                         alt={photo.alt}
+                        width={600}
+                        height={800}
+                        loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#2A050F]/90 via-[#2A050F]/20 to-transparent" />

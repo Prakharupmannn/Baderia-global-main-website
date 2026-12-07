@@ -24,12 +24,9 @@ import {
 } from "lucide-react";
 import { departmentsData } from "@/lib/data/departmentsData";
 import { programsData } from "@/lib/data/programsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Academics Overview | Curriculum & Learning Ecosystem",
-  description:
-    "Academic framework, industry-aligned curricula, university affiliations, and multidisciplinary education at Baderia Global Engineering College.",
-};
+export const metadata = getPageSeo("/academics");
 
 /* ───────── Shared bits ───────── */
 

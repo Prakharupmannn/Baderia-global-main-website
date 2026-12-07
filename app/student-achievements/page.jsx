@@ -13,12 +13,9 @@ import {
   Star,
 } from "lucide-react";
 import { studentAchievementsData } from "@/lib/data/extraPagesData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Student Achievements & Laurels | BGIEM Jabalpur",
-  description:
-    "Celebrating BGIEM student achievements across NCC Republic Day & Thal Sainik Camps, placements, sports championships, and innovation policies.",
-};
+export const metadata = getPageSeo("/student-achievements");
 
 export default function StudentAchievementsPage() {
   return (

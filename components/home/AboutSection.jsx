@@ -238,9 +238,9 @@ export default function AboutSection() {
 
                     <div className="pt-4 border-t border-white/20 flex items-center justify-between">
                       <div>
-                        <h4 className="font-extrabold text-base text-white tracking-wide">
+                        <h3 className="font-extrabold text-base text-white tracking-wide">
                           {collegeData.leadership.chairman.name}
-                        </h4>
+                        </h3>
                         <span className="text-xs text-[#DFC285] block">
                           {collegeData.leadership.chairman.title}
                         </span>
@@ -262,9 +262,9 @@ export default function AboutSection() {
 
                 <div className="relative flex items-center justify-between gap-3">
                   <div>
-                    <h4 className="font-extrabold text-sm text-[#242126]">
+                    <h3 className="font-extrabold text-sm text-[#242126]">
                       {collegeData.leadership.director.name}
-                    </h4>
+                    </h3>
                     <span className="text-xs text-[#A30D2D] font-semibold">
                       {collegeData.leadership.director.title}
                     </span>

@@ -1,10 +1,7 @@
 import CareerClient from "@/components/pages/CareerClient";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Career Opportunities | Join Baderia Global Engineering College",
-  description:
-    "Explore current job openings, HR contact details, and official employment rules at Baderia Global Institute of Engineering & Management, Jabalpur.",
-};
+export const metadata = getPageSeo("/career");
 
 export default function CareerPage() {
   return <CareerClient />;

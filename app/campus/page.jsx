@@ -16,12 +16,9 @@ import {
   MapPin,
 } from "lucide-react";
 import { facilitiesData } from "@/lib/data/facilitiesData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Campus & Infrastructure | 45+ Acre Green Campus in Jabalpur",
-  description:
-    "Explore the 45-acre Wi-Fi enabled green campus of Baderia Global Engineering College. Central library, GPU labs, NCC unit, sports, and cafeterias.",
-};
+export const metadata = getPageSeo("/campus");
 
 export default function CampusOverviewPage() {
   const highlights = [

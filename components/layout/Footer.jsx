@@ -264,10 +264,10 @@ export default function Footer() {
           ====================================== */}
 
           <div className="space-y-4 lg:col-span-3">
-            <h4 className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
+            <div className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
               <GraduationCap className="h-4 w-4 text-[#E6C984]" />
               Academic Programs
-            </h4>
+            </div>
 
             <ul className="space-y-2.5 text-xs">
               <li>
@@ -362,10 +362,10 @@ export default function Footer() {
           ====================================== */}
 
           <div className="space-y-4 lg:col-span-2">
-            <h4 className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
+            <div className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
               <Award className="h-4 w-4 text-[#E6C984]" />
               Quick Links
-            </h4>
+            </div>
 
             <ul className="space-y-2.5 text-xs">
               <li>
@@ -435,10 +435,10 @@ export default function Footer() {
           ====================================== */}
 
           <div className="space-y-4 lg:col-span-3">
-            <h4 className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
+            <div className="border-b border-[#C5A15B]/35 pb-3 text-sm font-extrabold uppercase tracking-[0.13em] text-[#F0D69B] flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[#E6C984]" />
               Campus Location
-            </h4>
+            </div>
 
             <div className="space-y-4 text-xs text-white/80">
               {/* Address */}

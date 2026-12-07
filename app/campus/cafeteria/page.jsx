@@ -11,12 +11,9 @@ import {
   ArrowRight,
   Utensils,
 } from "lucide-react";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Cafeteria & Food Court | Nutritious Campus Dining",
-  description:
-    "Hygienic dining, snacks, north and south Indian meals, Nescafe corner, and student cafeteria facilities at Baderia Global Engineering College.",
-};
+export const metadata = getPageSeo("/campus/cafeteria");
 
 export default function CafeteriaPage() {
   const highlights = [
@@ -153,6 +150,8 @@ export default function CafeteriaPage() {
                   <img
                     src="/images/cafe.avif"
                     alt="Baderia Global Campus Cafeteria & Food Court"
+                    width={600}
+                    height={360}
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2A050F]/90 via-[#2A050F]/25 to-transparent" />
@@ -253,6 +252,9 @@ export default function CafeteriaPage() {
               <img
                 src="/images/cafe.avif"
                 alt="Baderia Global Campus Cafeteria & Food Court"
+                width={800}
+                height={450}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />

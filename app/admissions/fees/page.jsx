@@ -5,11 +5,9 @@ import {
   Home, ChevronRight, Sparkles, Landmark, Wallet, GraduationCap,
   Banknote, Bus, Clock, Users, BadgeCheck, Building2
 } from "lucide-react";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Fee Structure & Scholarships | AFRC Approved Norms",
-  description: "Transparent fee schedules, state post-matric scholarship information, bus fees, and educational loan assistance at Baderia Global Engineering College."
-};
+export const metadata = getPageSeo("/admissions/fees");
 
 /* Decorative patterns (pure CSS) */
 const gridPattern = {

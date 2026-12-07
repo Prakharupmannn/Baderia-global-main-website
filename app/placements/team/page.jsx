@@ -15,12 +15,9 @@ import {
 import { placementsData } from "@/lib/data/placementsData";
 import { collegeData } from "@/lib/data/collegeData";
 import { teamMembers } from "@/lib/data/placementTeamData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Placement Team & Contact | Corporate Resource Centre",
-  description:
-    "Contact details of Training and Placement Officers, branch coordinators, and student placement representatives at Baderia Global.",
-};
+export const metadata = getPageSeo("/placements/team");
 
 /* ───────── Small decorative pieces ───────── */
 
@@ -200,7 +197,10 @@ function FeaturedTeamCard({ m }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={m.photo}
-                    alt={m.name}
+                    alt={`${m.name}, ${m.role}`}
+                    width={144}
+                    height={144}
+                    loading="lazy"
                     className="h-full w-full rounded-full object-cover object-top"
                   />
                 ) : (
@@ -302,7 +302,10 @@ function TeamCard({ m }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={m.photo}
-                    alt={m.name}
+                    alt={`${m.name}, ${m.role}`}
+                    width={128}
+                    height={128}
+                    loading="lazy"
                     className="h-full w-full rounded-full object-cover object-top"
                   />
                 ) : (

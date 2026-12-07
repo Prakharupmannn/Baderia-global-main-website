@@ -1,10 +1,7 @@
 import TcsInvigilatorClient from "@/components/pages/TcsInvigilatorClient";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "TCS iON Invigilator Registration | BGIEM Jabalpur",
-  description:
-    "Official TCS iON Exam Invigilator registration form, eligibility fields, and document upload checklist for Baderia Global Engineering College.",
-};
+export const metadata = getPageSeo("/tcs-invigilator");
 
 export default function TcsInvigilatorPage() {
   return <TcsInvigilatorClient />;

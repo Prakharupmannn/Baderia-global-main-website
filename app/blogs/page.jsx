@@ -1,10 +1,7 @@
 import BlogsClient from "@/components/pages/BlogsClient";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Academic Blogs & Articles | Baderia Global Engineering College",
-  description:
-    "Explore institutional blogs, academic perspectives on AI and digital education, and campus insights from BGIEM Jabalpur.",
-};
+export const metadata = getPageSeo("/blogs");
 
 export default function BlogsPage() {
   return <BlogsClient />;

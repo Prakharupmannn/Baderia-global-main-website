@@ -44,9 +44,9 @@ export default function LoaderScreen() {
         </div>
 
         <div className="relative mt-8 text-center">
-          <h2 className="font-serif text-2xl font-black tracking-tight text-[#A30D2D] sm:text-3xl">
+          <p className="font-serif text-2xl font-black tracking-tight text-[#A30D2D] sm:text-3xl">
             Baderia Global
-          </h2>
+          </p>
           <p className="ld-fade mt-1.5 text-[11px] font-bold uppercase tracking-[0.35em] text-[#B08A3E]">
             Loading
           </p>

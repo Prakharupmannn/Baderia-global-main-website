@@ -11,12 +11,9 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { placementsData } from "@/lib/data/placementsData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Campus Recruitment Training (CRT) | Skill Development Modules",
-  description:
-    "Comprehensive 4-phase Campus Recruitment Training (CRT) covering coding data structures, aptitude, and soft skills at Baderia Global.",
-};
+export const metadata = getPageSeo("/placements/training");
 
 export default function PlacementTrainingPage() {
   const modules = placementsData.crtModules;

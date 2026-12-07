@@ -5,11 +5,9 @@ import {
   Home, ChevronRight, Sparkles, Landmark, ExternalLink, BadgeCheck
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Education Loan Assistance | Partner Bank Tie-ups",
-  description: "Avail subsidized education loan facilities with nationalized banks and the Vidya Lakshmi portal for engineering and MBA courses at Baderia Global."
-};
+export const metadata = getPageSeo("/admissions/education-loan");
 
 /* Decorative patterns (pure CSS matching your design system) */
 const gridPattern = {

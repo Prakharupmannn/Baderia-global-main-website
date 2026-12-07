@@ -12,12 +12,9 @@ import {
   ChevronRight,
   Library,
 } from "lucide-react";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Central Automated Library & Information Center | 50,000+ Books",
-  description:
-    "Explore the air-conditioned Central Library at Baderia Global Engineering College. 50,000+ volumes, IEEE, DELNET, book bank, and reading halls.",
-};
+export const metadata = getPageSeo("/campus/library");
 
 export default function LibraryPage() {
   const libStats = [

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   Award,
   CalendarDays,
@@ -258,20 +259,20 @@ export default function HeroSection() {
       className="relative isolate h-[100svh] min-h-[540px] overflow-hidden bg-neutral-900 text-white sm:h-auto sm:min-h-[620px] lg:min-h-[calc(100svh-53px)]"
     >
       {/* CINEMATIC BACKGROUND: PHOTO & VIDEO */}
+      <h1 className="sr-only">
+        Baderia Global Institute of Engineering and Management (BGIEM), Jabalpur — Engineering &amp; Management College
+      </h1>
 
       <div className="absolute inset-0 -z-20 overflow-hidden select-none">
         {/* Primary campus photograph */}
-        <img
+        <Image
           src={HERO_PHOTO}
           alt="Baderia Global Engineering College Campus Entrance and Academic Blocks"
-          loading="eager"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          onError={(e) => {
-            console.error("Hero image failed:", e.currentTarget.src);
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/college-image.png";
-          }}
+          fill
+          priority
+          sizes="100vw"
+          quality={85}
+          className="object-cover object-center"
         />
 
         {/* Video is not rendered on mobile */}
@@ -384,6 +385,8 @@ export default function HeroSection() {
                   <img
                     src="/images/highest-package1.webp"
                     alt="Siddhant Khare placement achievement - 46.71 LPA"
+                    width={720}
+                    height={671}
                     className="h-full w-full rounded-2xl object-cover"
                     loading="eager"
                   />
@@ -411,9 +414,9 @@ export default function HeroSection() {
                           </span>
                         </div>
 
-                        <h3 className="text-[11px] font-black uppercase leading-tight tracking-[0.045em] text-[#FFF0C5] sm:text-xs">
+                        <p className="text-[11px] font-black uppercase leading-tight tracking-[0.045em] text-[#FFF0C5] sm:text-xs">
                           Engineering & Management
-                        </h3>
+                        </p>
                       </div>
 
                       <div className="shrink-0 rounded-md border border-[#D6AD61]/35 bg-black/25 px-2 py-1 text-center">

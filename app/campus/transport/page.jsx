@@ -13,12 +13,9 @@ import {
   Navigation,
 } from "lucide-react";
 import { collegeData } from "@/lib/data/collegeData";
+import { getPageSeo } from "@/lib/seo/pageMetadata";
 
-export const metadata = {
-  title: "Bus Routes & Transportation Fleet | Jabalpur City Coverage",
-  description:
-    "Extensive bus transportation fleet covering all 20+ routes of Jabalpur city with GPS tracking, safety, and timings at Baderia Global Engineering College.",
-};
+export const metadata = getPageSeo("/campus/transport");
 
 export default function TransportPage() {
   const routes = [
