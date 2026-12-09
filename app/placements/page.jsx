@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { placementsData } from "@/lib/data/placementsData";
 import { getPageSeo } from "@/lib/seo/pageMetadata";
+import Image from "next/image";
 
 export const metadata = getPageSeo("/placements");
 
@@ -66,7 +67,11 @@ function MarqueeRow({ items, reverse = false, duration = 45 }) {
         data-marquee
       >
         {[0, 1].map((copy) => (
-          <div key={copy} className="flex shrink-0 gap-4 pr-4" aria-hidden={copy === 1}>
+          <div
+            key={copy}
+            className="flex shrink-0 gap-4 pr-4"
+            aria-hidden={copy === 1}
+          >
             {items.map((rec, i) => (
               <RecruiterCard key={`${copy}-${i}`} rec={rec} />
             ))}
@@ -232,7 +237,10 @@ export default function PlacementsPage() {
               {spotlight[0] && (
                 <div
                   className="float-card absolute left-0 top-6 w-56 rounded-2xl border border-white/20 bg-white/15 p-4 shadow-2xl backdrop-blur-xl"
-                  style={{ "--r": "-4deg", animation: "floaty 6s ease-in-out infinite" }}
+                  style={{
+                    "--r": "-4deg",
+                    animation: "floaty 6s ease-in-out infinite",
+                  }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6C677]/25 text-[#E6C677]">
@@ -255,7 +263,10 @@ export default function PlacementsPage() {
               {spotlight[1] && (
                 <div
                   className="float-card absolute right-0 top-28 w-56 rounded-2xl border border-white/20 bg-white/15 p-4 shadow-2xl backdrop-blur-xl"
-                  style={{ "--r": "3deg", animation: "floaty 7s ease-in-out 1s infinite" }}
+                  style={{
+                    "--r": "3deg",
+                    animation: "floaty 7s ease-in-out 1s infinite",
+                  }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6C677]/25 text-[#E6C677]">
@@ -278,7 +289,10 @@ export default function PlacementsPage() {
               {spotlight[2] && (
                 <div
                   className="float-card absolute bottom-2 left-10 w-56 rounded-2xl border border-white/20 bg-white/15 p-4 shadow-2xl backdrop-blur-xl"
-                  style={{ "--r": "-2deg", animation: "floaty 5.5s ease-in-out 0.5s infinite" }}
+                  style={{
+                    "--r": "-2deg",
+                    animation: "floaty 5.5s ease-in-out 0.5s infinite",
+                  }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6C677]/25 text-[#E6C677]">
@@ -396,8 +410,14 @@ export default function PlacementsPage() {
               <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-br from-[#C5A15B]/50 via-transparent to-[#A30D2D]/30 blur-sm" />
               <div className="relative space-y-5 overflow-hidden rounded-[2rem] border border-[#C5A15B]/40 bg-gradient-to-b from-white to-[#FBF6EE] p-8 shadow-[0_30px_70px_-30px_rgba(163,13,45,0.4)]">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#A30D2D] to-[#720D27] font-serif text-2xl font-bold text-white shadow-lg ring-4 ring-[#C5A15B]/30">
-                    HS
+                  <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl shadow-lg ring-4 ring-[#C5A15B]/30">
+                    <Image
+                      src={placementsData.overview.tpoHead.image}
+                      alt={placementsData.overview.tpoHead.name}
+                      fill
+                      sizes="72px"
+                      className="object-cover"
+                    />
                   </div>
                   <div>
                     <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#B08A3E]">

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import {
   Mail,
   User,
@@ -61,7 +60,6 @@ export default function LoginClient({
   needsSetup = false,
   nextPath = "/admin",
 }) {
-  const router = useRouter();
   const [setupMode, setSetupMode] = useState(needsSetup);
 
   // Login state
@@ -124,8 +122,7 @@ export default function LoginClient({
       }
 
       setSuccessMsg("Authenticated! Entering BGIEM Admin Portal...");
-      router.replace(safeNext);
-      router.refresh();
+      window.location.assign(safeNext);
     } catch {
       setError("Network error while verifying credentials. Please try again.");
       setLoading(false);
@@ -182,8 +179,7 @@ export default function LoginClient({
       }
 
       setSuccessMsg("Super Admin created! Redirecting to Admin Dashboard...");
-      router.replace(safeNext);
-      router.refresh();
+      window.location.assign(safeNext);
     } catch {
       setError("Network error while initializing administrator account.");
       setLoading(false);

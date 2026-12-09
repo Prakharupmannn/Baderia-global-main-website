@@ -40,14 +40,18 @@ export async function POST(request) {
 
     await setSessionCookie(user, rememberMe);
 
-    const store = readStore();
-    appendActivityLog(store, {
-      action: "Login",
-      module: "Authentication",
-      summary: `${user.name} (${user.role}) signed in to the admin portal`,
-      actor: user.name,
-    });
-    writeStore(store);
+    try {
+      const store = readStore();
+      appendActivityLog(store, {
+        action: "Login",
+        module: "Authentication",
+        summary: `${user.name} (${user.role}) signed in to the admin portal`,
+        actor: user.name,
+      });
+      writeStore(store);
+    } catch {
+      // Activity log persistence failure should not block login
+    }
 
     return NextResponse.json({
       success: true,
